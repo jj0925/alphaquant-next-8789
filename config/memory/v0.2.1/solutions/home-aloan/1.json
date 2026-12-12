@@ -1,0 +1,911 @@
+{
+  "ref": {
+    "solution_id": "home-aloan",
+    "revision": 1
+  },
+  "title": "Home Aloan",
+  "competition": "Home Credit Default Risk",
+  "year": 2018,
+  "authors": [
+    "Bojan Tunguz",
+    "Olivier Grellier",
+    "Michael Jahrer",
+    "Silogram",
+    "RDizzl3",
+    "Yang Lin"
+  ],
+  "summary": "把多張貸款歷史轉成互補的特徵，再用分層驗證把樹模型、神經網路和多層融合接在一起。",
+  "analysis": "六位成員從共用的多表彙總起步，各自加入近期行為、金融比率、近鄰違約比例等訊號，做成多組基模型。隊伍匯集折外分數再次建模，最後等權合成三支預測。",
+  "limitation": "技術主文描述三層融合，Silogram 的賽後留言稱最終模型為 Level 4。已知組合規則與收入旁路可呈現，決賽三支的精確版本及完整程式缺失。",
+  "results": [
+    {
+      "label": "Private 榜 · 決賽名次",
+      "value": 0.8057,
+      "rank": 1,
+      "metric": "ROC-AUC",
+      "scope": "competition_submission",
+      "submission_id": "8302987",
+      "evidence": "leaderboard"
+    },
+    {
+      "label": "同一奪冠提交 · Public",
+      "value": 0.80828,
+      "metric": "ROC-AUC",
+      "scope": "author_submission_report",
+      "submission_id": "8302987",
+      "evidence": "recap"
+    },
+    {
+      "label": "同一奪冠提交 · 作者 CV",
+      "value": 0.80657,
+      "metric": "ROC-AUC",
+      "scope": "author_submission_report",
+      "submission_id": "8302987",
+      "evidence": "recap"
+    },
+    {
+      "label": "Public 榜 · 另一份提交",
+      "value": 0.8092,
+      "rank": 11,
+      "metric": "ROC-AUC",
+      "scope": "competition_submission",
+      "submission_id": "8303648",
+      "evidence": "leaderboard"
+    }
+  ],
+  "stages": [
+    {
+      "id": "data",
+      "title": "資料與特徵工程",
+      "short_title": "資料與特徵",
+      "summary": "把多表歷史轉為申請人的不同風險訊號。",
+      "theme": "fern"
+    },
+    {
+      "id": "models",
+      "title": "特徵選擇與模型訓練",
+      "short_title": "選欄與建模",
+      "summary": "控制欄位規模，產生可比較的基模型分數。",
+      "theme": "ochre"
+    },
+    {
+      "id": "ensemble",
+      "title": "模型融合",
+      "short_title": "模型融合",
+      "summary": "結合各模型的分數與原始訊號。",
+      "theme": "plum"
+    }
+  ],
+  "pieces": [
+    {
+      "id": "P01",
+      "revision": 1,
+      "stage_id": "data",
+      "title": "多表歷史聚合",
+      "summary": "從貸款與月紀錄彙整到每位申請人，為各資料來源建立共同的特徵底座。",
+      "inputs": [
+        "現行申請表",
+        "信用局、往期申請與歷史交易等明細"
+      ],
+      "outputs": [
+        "每位申請人一列的歷史特徵",
+        "欄位定義、缺值與覆蓋率"
+      ],
+      "flow": [
+        "明細",
+        "貸款",
+        "申請人"
+      ],
+      "formula": null,
+      "original": "冠軍從公開 Notebook 及 Neptune 的多對一聚合起步。共同特徵底座讓成員能加上自己的窗口、金融比率與模型輸出。",
+      "reference": "Aguiar 的分表管線可查如何整併聯徵月表、舊貸、POS、卡額和分期。Neptune 有不同版本的彙總流程。",
+      "reconstruction": [
+        "聯徵月表先按信用局借款鍵彙總，其他月／分期明細依舊貸鍵對應。",
+        "各表分開彙總後，以申請人鍵併回主表，檢查唯一鍵、列數與覆蓋。",
+        "區分缺父列、無觀測及有觀測但數值為零。"
+      ],
+      "evidence": [
+        {
+          "id": "P01-E1",
+          "label": "作者技術報告",
+          "statement": "約 700 欄是共同聚合起點的描述。它不等於最終所有模型的欄位總數。",
+          "source": "champion"
+        }
+      ],
+      "limitation": "最終欄單、彙總版本與逐表消融未公開。",
+      "sources": [
+        "champion",
+        "neptune",
+        "aguiar"
+      ]
+    },
+    {
+      "id": "P02",
+      "revision": 1,
+      "stage_id": "data",
+      "title": "近期窗口與落後值",
+      "summary": "用最近幾筆、相對日期與逾期子集保留行為新近程度，避免全歷史平均稀釋短期變化。",
+      "inputs": [
+        "有貸款鍵、應繳與付款日的分期紀錄",
+        "帶相對日期的往期申請"
+      ],
+      "outputs": [
+        "近窗筆數、逾期比例及落後值"
+      ],
+      "flow": [
+        "依事件排序",
+        "取窗口／前後幾筆",
+        "彙至申請人"
+      ],
+      "formula": "逾期比例 = 窗內晚於應繳日的已觀測期數 ÷ 窗內已觀測付款期數",
+      "original": "Ryan 試過舊申請最近 3／5 筆、最早 2／4 筆與最多五筆 lag。分期另試前幾期、最近 60／90／180／365 天、逾期子集。",
+      "reference": "Aguiar 公開近窗、趨勢與末次貸款的程式。第 10 名報分期近一年、信用卡近兩月的特徵曾有效，聯徵債務比則偏向全期。",
+      "reconstruction": [
+        "固定申請時點與同日期排序的處理。依 −90 ≤ 應繳日 < 0 取首個試驗窗口。",
+        "只納入在決策時已觀測的付款期數，並記錄排除和缺紀錄比例。",
+        "固定 LightGBM、資料和外折，只比較新增近 90 天逾期筆數、比例的組合。分母為零時比例留缺。"
+      ],
+      "evidence": [
+        {
+          "id": "P02-E1",
+          "label": "作者本地驗證",
+          "statement": "Ryan 依本地 CV 挑選窗口。未報同一基線下的配對 AUC 差。",
+          "source": "champion"
+        }
+      ],
+      "limitation": "首輪重建規格取近 90 天。其 AUC 增量尚未實測。",
+      "sources": [
+        "champion",
+        "aguiar",
+        "tenth"
+      ]
+    },
+    {
+      "id": "P03",
+      "revision": 1,
+      "stage_id": "data",
+      "title": "信用負擔與產品特徵",
+      "summary": "以比率、產品與近期信用狀態描述申請人的承付壓力。",
+      "inputs": [
+        "現行申請的本金、商品價與年金",
+        "歷史聯徵與最新舊貸"
+      ],
+      "outputs": [
+        "信用額／年金、總債務比等欄",
+        "近期產品與信用狀態"
+      ],
+      "flow": [
+        "選擇可用欄位",
+        "建立比率／類別",
+        "回填每位申請人"
+      ],
+      "formula": "聯徵債務比 = Σ(債務額) ÷ Σ(信用額)",
+      "original": "Silogram 列出總債務／總信用、貸款額／年金、頭期差額、最新產品與最晚的活躍信用日期。Ryan 也使用差值、除法與類別編碼。",
+      "reference": "Aguiar 的 application_pipeline 與特徵輔助程式可查到相似比率。它們保有自己的缺值策略。",
+      "reconstruction": [
+        "以欄位字典核對分子、分母與實際欄名。",
+        "鎖定零分母、哨兵、缺值及最新一筆的口徑。",
+        "將類別、比率或最新產品分開消融。"
+      ],
+      "evidence": [
+        {
+          "id": "P03-E1",
+          "label": "作者特徵排序",
+          "statement": "公開的 LightGBM gain 排序描述作者模型採用程度。沒有單欄效果的控制實驗。",
+          "source": "champion"
+        }
+      ],
+      "limitation": "地區欄的原版欄名映射與一些差值的細節待核。",
+      "sources": [
+        "champion",
+        "aguiar"
+      ]
+    },
+    {
+      "id": "P04",
+      "revision": 1,
+      "stage_id": "data",
+      "title": "時間加權與 KPI",
+      "summary": "讓近期的金額與還款行為給模型更多訊號，再以收入、還款和時間構造可理解的指標。",
+      "inputs": [
+        "排序後的信用卡、POS 與分期紀錄",
+        "付款、信用額、年金、收入"
+      ],
+      "outputs": [
+        "時間加權的金額統計",
+        "可定義並消融的行為指標"
+      ],
+      "flow": [
+        "對齊窗口",
+        "給定時間權重",
+        "聚合加權統計"
+      ],
+      "formula": "加權平均 = Σ(權重 × 數值) ÷ Σ(權重)",
+      "original": "Yang 調整窗口並依時間加權年金、信用額、付款，另做收入、付款及時間 KPI。",
+      "reference": "Neptune 有多表動態特徵。第 17 名公開說明列出時間倒數及指數衰減，可用作候選函數。",
+      "reconstruction": [
+        "固定同一批窗口紀錄，測等權、倒數和指數衰減。",
+        "明定日期方向、衰減率、缺值和分母為零時的行為。",
+        "每次只新增一個能寫清公式和量綱的 KPI。"
+      ],
+      "evidence": [
+        {
+          "id": "P04-E1",
+          "label": "作者報告的單模型",
+          "statement": "隊友報 Yang 一個單模約 Public 0.803x／Private 0.802x，包含整組特徵和模型。",
+          "source": "champion"
+        }
+      ],
+      "limitation": "權函數與 KPI 公式未公開。上面兩種衰減來自參考研究。",
+      "sources": [
+        "champion",
+        "neptune",
+        "nox"
+      ]
+    },
+    {
+      "id": "P05",
+      "revision": 1,
+      "stage_id": "data",
+      "title": "貸款年利率反推",
+      "summary": "利用已知付款結構與估計期數，取得當期沒有直接揭露的利率訊號。",
+      "inputs": [
+        "舊貸已知期數",
+        "當期本金或商品價、每期付款"
+      ],
+      "outputs": [
+        "估計期數與月利率／年化利率",
+        "無解和覆蓋標記"
+      ],
+      "flow": [
+        "舊貸學期數",
+        "推當期期數",
+        "反解利率"
+      ],
+      "formula": "本金 = 每期付款 × Σₜ₌₁ⁿ (1 + 月利率)⁻ᵗ",
+      "original": "Olivier 報告年利率是高重要度特徵，沒有公開其完整算法。",
+      "reference": "Yamamoto 用舊貸估算當期期數，再以等額月付現金流估利率。James Davis 的程式以多類 LightGBM 估期數，分別對兩種本金口徑反解。",
+      "reconstruction": [
+        "用訓練折舊貸的 CNT_PAYMENT 學期數。",
+        "指定本金、零利率、年化方式與無解回退，再區分適用的貸款種類。",
+        "使用相同切分比較貸款／年金比、估期數及估利率。"
+      ],
+      "evidence": [
+        {
+          "id": "P05-E1",
+          "label": "作者定性觀察",
+          "statement": "重要度屬 Olivier 的模型。全年年化方式及獨立效果未確認。",
+          "source": "champion"
+        }
+      ],
+      "limitation": "利率配方來自其他作者。實作須檢查類型、時間偏移與期數誤差。",
+      "sources": [
+        "champion",
+        "rate",
+        "rate-code"
+      ]
+    },
+    {
+      "id": "P06",
+      "revision": 1,
+      "stage_id": "data",
+      "title": "500 位近鄰的違約比例",
+      "summary": "用相近申請人的已知違約結果，為當期申請增加局部風險訊號。",
+      "inputs": [
+        "三個外部信用分數",
+        "貸款額／年金",
+        "訓練折內的 TARGET"
+      ],
+      "outputs": [
+        "每位申請人的近鄰標籤平均",
+        "有效鄰居數"
+      ],
+      "flow": [
+        "折內建索引",
+        "找 500 位近鄰",
+        "平均已知標籤"
+      ],
+      "formula": "近鄰違約比例 = Σ(近鄰 TARGET) ÷ 有效鄰居數",
+      "original": "Silogram 以三個 EXT_SOURCE 和貸款額／年金找 500 位近鄰，再平均 TARGET。作者回覆近鄰從訓練資料找。",
+      "reference": "第 17 名的申請人分折提供防止標籤跨折的實作參考。其方法是歷史模型，沒有公開冠軍的近鄰搜尋器。",
+      "reconstruction": [
+        "訓練側擬合補值與尺度。首版候選採標準化後的歐氏距離。",
+        "外折驗證列只查外折訓練資料，訓練列用內折產生特徵，排除自身。",
+        "保留鄰居成員所屬折與有效數，對照原四欄與折內平均率。"
+      ],
+      "evidence": [
+        {
+          "id": "P06-E1",
+          "label": "作者特徵排序",
+          "statement": "Phil 自報此項是其模型 gain 排首位的特徵。沒有單項 AUC 差。",
+          "source": "phil"
+        }
+      ],
+      "limitation": "原版距離、補值、縮放及折內實作未知。任何跨折 TARGET 都會改變研究意義。",
+      "sources": [
+        "champion",
+        "phil",
+        "nox"
+      ]
+    },
+    {
+      "id": "P07",
+      "revision": 1,
+      "stage_id": "models",
+      "title": "頻率編碼與 Ridge 前向選欄",
+      "summary": "用低成本的線性探針逐欄測試，把有限訓練預算用在較有訊號的欄位。",
+      "inputs": [
+        "候選特徵矩陣",
+        "訓練折內類別頻率、TARGET"
+      ],
+      "outputs": [
+        "保留的特徵欄清單",
+        "每次增欄的本地 CV 紀錄"
+      ],
+      "flow": [
+        "頻率編碼",
+        "依重要度排序",
+        "逐欄測試"
+      ],
+      "formula": null,
+      "original": "Bojan 把類別頻率與原數值欄送進 Ridge。從少量欄位開始，逐欄加入，重做 CV，AUC 上升便保留。他報告用 XGBoost 重要度排候選優於原欄位順序。",
+      "reference": "Olivier 的 Null Importance 提供另一種篩選法，先用打亂標籤建立重要度參考分布。",
+      "reconstruction": [
+        "外折訓練側估補值、頻率和候選序。",
+        "在內折固定 Ridge、候選順序及事先定義的通過條件。",
+        "保存入選軌跡，以外折比較下游同一 LightGBM 的全欄、減欄與成本。"
+      ],
+      "evidence": [
+        {
+          "id": "P07-E1",
+          "label": "作者本地驗證",
+          "statement": "早期約 1,600 欄去到約 240 欄，再加欄至 287。287 欄相關模型 CV 約 0.7985。",
+          "source": "champion"
+        }
+      ],
+      "limitation": "原本確切 folds、正則係數和最後欄清單缺失。早期 CV 不構成篩選增量。",
+      "sources": [
+        "champion",
+        "ridge",
+        "nulls"
+      ]
+    },
+    {
+      "id": "P08",
+      "revision": 1,
+      "stage_id": "models",
+      "title": "多樣化基模型",
+      "summary": "讓不同特徵組與學習器產生互補的風險排序，供堆疊做比較。",
+      "inputs": [
+        "共同及成員特徵矩陣",
+        "固定的驗證切分"
+      ],
+      "outputs": [
+        "按申請人對齊的各模型折外分數",
+        "模型版本與計算成本"
+      ],
+      "flow": [
+        "選特徵組",
+        "訓練樹或線性模型",
+        "輸出折外風險"
+      ],
+      "formula": null,
+      "original": "成員以 LightGBM 為主，也試 XGBoost、FastRGF、CatBoost 與線性模型。樹的個別表現較好，其他分支供比較與多樣性。",
+      "reference": "Aguiar 的單模型展示訓練和預測輸出。Neptune 開放版本示範共用特徵與多模型。",
+      "reconstruction": [
+        "從可追溯的單一 LightGBM 基線起步。",
+        "分開改特徵組及模型種類，固定另一邊與搜尋預算。",
+        "比較個別 AUC、分數相關性與融合後的增量。"
+      ],
+      "evidence": [
+        {
+          "id": "P08-E1",
+          "label": "作者分支 CV",
+          "statement": "Michael 所述小學習率 LightGBM CV 0.8039。Olivier 試過的 FFM 約 0.76。",
+          "source": "champion"
+        }
+      ],
+      "limitation": "確切納入終局的基模型及權重未公開。",
+      "sources": [
+        "champion",
+        "recap",
+        "aguiar",
+        "neptune"
+      ]
+    },
+    {
+      "id": "P09",
+      "revision": 1,
+      "stage_id": "models",
+      "title": "去噪自編碼器與 NN",
+      "summary": "先重建被擾動的表格，讓神經網路以學到的特徵表示預測違約。",
+      "inputs": [
+        "經 RankGauss 處理的表格特徵",
+        "訓練側含噪與原始欄位"
+      ],
+      "outputs": [
+        "表格隱層表示",
+        "監督式 NN 的折外風險分數"
+      ],
+      "flow": [
+        "RankGauss",
+        "去噪重建",
+        "神經網路估風險"
+      ],
+      "formula": null,
+      "original": "Michael 用 RankGauss、缺值補零及約 0.2 swap noise。DAE 試過 10k×3，後期有單 50k 隱層，再接 1k–1k 的監督網路。",
+      "reference": "Peter Klauke 的 Home Credit 程式展示去噪、RankGauss 及三路融合，採另一種維度和噪聲排程。Michael 的 Porto Seguro 原文提供跨競賽技術補充。",
+      "reconstruction": [
+        "轉換只在訓練側擬合。擾動用其他訓練列的同欄值替換。",
+        "重建原表後，取未加噪樣本的隱層表示，再訓練監督式模型。",
+        "比較 raw NN 與 DAE＋NN。在同折另查加入融合是否改善，記錄運算成本。"
+      ],
+      "evidence": [
+        {
+          "id": "P09-E1",
+          "label": "作者分支比分",
+          "statement": "一個 DAE＋NN 版本 CV 0.794961、Public 0.80059、Private 0.79433。",
+          "source": "champion"
+        }
+      ],
+      "limitation": "冠軍原版完整程式、擬合範圍和融合消融未取得。Klauke 的外來預測及訓練／測試合併轉換需分開評估。",
+      "sources": [
+        "champion",
+        "porto",
+        "dae"
+      ]
+    },
+    {
+      "id": "P10",
+      "revision": 1,
+      "stage_id": null,
+      "title": "分層五折與折外預測",
+      "summary": "以同一套可核查的資料切分約束特徵、基模型與融合，防止驗證樣本的資訊回流。",
+      "inputs": [
+        "申請 ID、標籤及固定折號",
+        "每一步的訓練範圍"
+      ],
+      "outputs": [
+        "折外分數、列鍵與折號",
+        "可核查的比較憑證"
+      ],
+      "flow": [
+        "固定外折",
+        "只用訓練側擬合",
+        "對保留列預測"
+      ],
+      "formula": null,
+      "original": "冠軍自報基模採分層五折，並以 CSV 交換預測。另觀察到訓練／測試身分容易辨識，未用於決賽修正。",
+      "reference": "第 17 名的月資料子模型讓同一申請人留在同一折。Silogram 的賽前筆記建議測不同切分的穩定性。",
+      "reconstruction": [
+        "鎖定申請人折號、資料快照及同一組評估列。",
+        "標籤衍生特徵、模型選擇和融合權重都由外折訓練側擬合。",
+        "訓練高層模型時用內折產生上游分數，保存 ID、fold、模型版本與訓練範圍。"
+      ],
+      "evidence": [
+        {
+          "id": "P10-E1",
+          "label": "作者偏移觀察",
+          "statement": "來源身分分類 AUC 超過 0.98。這是分布可區分程度，不是違約預測表現。",
+          "source": "champion"
+        }
+      ],
+      "limitation": "冠軍的逐層 fold 成員、種子及完整嵌套規則沒有公開。",
+      "sources": [
+        "champion",
+        "notes",
+        "nox"
+      ]
+    },
+    {
+      "id": "P11",
+      "revision": 1,
+      "stage_id": "ensemble",
+      "title": "第一層堆疊",
+      "summary": "把不同基模型的折外預測變成特徵，再學如何合成更穩定的排序。",
+      "inputs": [
+        "以申請人對齊的樹／線性／NN 折外預測"
+      ],
+      "outputs": [
+        "第一層融合分數",
+        "輸入模型及分數尺度紀錄"
+      ],
+      "flow": [
+        "以 ID 對齊",
+        "訓練融合器",
+        "輸出新分數"
+      ],
+      "formula": null,
+      "original": "隊伍以 CSV 匯整 90 多組基預測，送入 NN、LightGBM、XGBoost 與線性 Hill Climber。Michael 公開一個 500 ReLU 的 NN stacker 配方。",
+      "reference": "Quad Machine 有 Ridge、LR、LightGBM 與 NN 的實例。其部分示例先用全體標籤選欄再做 CV，適合作驗證對照。第 7 名報線性結合 13 模。",
+      "reconstruction": [
+        "依申請人與折號核對基預測齊全，檢查有無跨折重用。",
+        "先作簡單平均與 Ridge，再比較非線性融合。",
+        "選欄、正則及權重限制在外折訓練側。"
+      ],
+      "evidence": [
+        {
+          "id": "P11-E1",
+          "label": "作者流程紀錄",
+          "statement": "確定存在超過 90 組基預測與多種類融合器。沒有可逐欄還原的預測檔。",
+          "source": "champion"
+        }
+      ],
+      "limitation": "基預測矩陣、Hill Climber 搜尋規則與各組參數未公開。",
+      "sources": [
+        "champion",
+        "quad",
+        "seventh"
+      ]
+    },
+    {
+      "id": "P12",
+      "revision": 1,
+      "stage_id": "ensemble",
+      "title": "高層堆疊與收入旁路",
+      "summary": "在融合分數之外加上一個原始訊號，讓上層模型依風險條件重新分配預測。",
+      "inputs": [
+        "前層的折外模型分數",
+        "現行申請的原始收入"
+      ],
+      "outputs": [
+        "高層 ExtraTrees 或其他融合分數"
+      ],
+      "flow": [
+        "前層分數＋收入",
+        "淺層 ExtraTrees",
+        "高層排序"
+      ],
+      "formula": null,
+      "original": "Phil 報告七個 L2 模型分數加原始 AMT_INCOME_TOTAL 進 ExtraTrees，最大深度 4、最小葉節點 1,000。冠軍主文也列其他高層融合器。",
+      "reference": "第 3 名有原始欄位與基預測混用的流程，其架構和欄位有別；Quad Machine 提供對齊預測矩陣的樣例。",
+      "reconstruction": [
+        "固定上游的合法 OOF 及同一 ExtraTrees。",
+        "用兩個配對試驗方案只切換有無收入欄。",
+        "另立試驗再比較層數，避免把多種改動的效果歸給收入。"
+      ],
+      "evidence": [
+        {
+          "id": "P12-E1",
+          "label": "作者分支比分",
+          "statement": "ExtraTrees 分支 CV 0.80665，作者另報 LB 0.80842／PB 0.80565。",
+          "source": "champion"
+        }
+      ],
+      "limitation": "七個上游身分、其與終局三支的對應，以及收入的獨立效果都未知。",
+      "sources": [
+        "champion",
+        "phil",
+        "third",
+        "quad"
+      ]
+    },
+    {
+      "id": "P13",
+      "revision": 1,
+      "stage_id": "ensemble",
+      "title": "等權混合與提交選擇",
+      "summary": "以簡單平均合成最上層輸出，同時保留可追溯的候選與提交選擇紀錄。",
+      "inputs": [
+        "三個頂端預測及其版本",
+        "固定的選擇和評估準則"
+      ],
+      "outputs": [
+        "最終申請人風險分數",
+        "提交與評估對應"
+      ],
+      "flow": [
+        "核對預測列",
+        "等權平均",
+        "依驗證選版本"
+      ],
+      "formula": "最終分數 = (分支 A + 分支 B + 分支 C) ÷ 3",
+      "original": "冠軍主文記錄三支等權平均。Bojan 另說一個偏 blending 的方案是第二份提交。Silogram 的賽後留言將冠軍叫作 Level 4。",
+      "reference": "第 17 名公開三模型等權示例。第 8 名先轉百分位再融合，可作另一組比較。",
+      "reconstruction": [
+        "驗證每支預測的行集及分數方向一致。",
+        "先鎖等權，再在同一評估列比較最佳單模、平均、可重現的堆疊。",
+        "保存選擇準則及上游版本，分開記錄本地 CV 與競賽榜列。"
+      ],
+      "evidence": [
+        {
+          "id": "P13-E1",
+          "label": "冠軍提交與組合",
+          "statement": "奪冠提交的官方比分只在方案總覽列示。大家公開的材料未提供三支原始預測。",
+          "source": "leaderboard"
+        }
+      ],
+      "limitation": "最終三支的版本及層名對應未確認。聚合規則可理解，完整提交無法按原版重跑。",
+      "sources": [
+        "champion",
+        "recap",
+        "phil",
+        "leaderboard",
+        "nox",
+        "eighth"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "P01",
+      "to": "P02",
+      "kind": "input"
+    },
+    {
+      "from": "P01",
+      "to": "P03",
+      "kind": "input"
+    },
+    {
+      "from": "P01",
+      "to": "P07",
+      "kind": "input"
+    },
+    {
+      "from": "P01",
+      "to": "P08",
+      "kind": "input"
+    },
+    {
+      "from": "P01",
+      "to": "P09",
+      "kind": "input"
+    },
+    {
+      "from": "P02",
+      "to": "P04",
+      "kind": "input"
+    },
+    {
+      "from": "P02",
+      "to": "P08",
+      "kind": "optional"
+    },
+    {
+      "from": "P03",
+      "to": "P05",
+      "kind": "input"
+    },
+    {
+      "from": "P03",
+      "to": "P06",
+      "kind": "input"
+    },
+    {
+      "from": "P03",
+      "to": "P08",
+      "kind": "optional"
+    },
+    {
+      "from": "P04",
+      "to": "P07",
+      "kind": "optional"
+    },
+    {
+      "from": "P04",
+      "to": "P09",
+      "kind": "optional"
+    },
+    {
+      "from": "P05",
+      "to": "P07",
+      "kind": "optional"
+    },
+    {
+      "from": "P06",
+      "to": "P07",
+      "kind": "optional"
+    },
+    {
+      "from": "P07",
+      "to": "P08",
+      "kind": "optional"
+    },
+    {
+      "from": "P08",
+      "to": "P11",
+      "kind": "input"
+    },
+    {
+      "from": "P09",
+      "to": "P11",
+      "kind": "optional"
+    },
+    {
+      "from": "P11",
+      "to": "P12",
+      "kind": "input"
+    },
+    {
+      "from": "P11",
+      "to": "P13",
+      "kind": "optional"
+    },
+    {
+      "from": "P12",
+      "to": "P13",
+      "kind": "optional"
+    },
+    {
+      "from": "P10",
+      "to": "P01",
+      "kind": "validation"
+    },
+    {
+      "from": "P10",
+      "to": "P02",
+      "kind": "validation"
+    },
+    {
+      "from": "P10",
+      "to": "P06",
+      "kind": "validation"
+    },
+    {
+      "from": "P10",
+      "to": "P07",
+      "kind": "validation"
+    },
+    {
+      "from": "P10",
+      "to": "P08",
+      "kind": "validation"
+    },
+    {
+      "from": "P10",
+      "to": "P09",
+      "kind": "validation"
+    },
+    {
+      "from": "P10",
+      "to": "P11",
+      "kind": "validation"
+    },
+    {
+      "from": "P10",
+      "to": "P12",
+      "kind": "validation"
+    },
+    {
+      "from": "P10",
+      "to": "P13",
+      "kind": "validation"
+    }
+  ],
+  "sources": [
+    {
+      "id": "champion",
+      "kind": "champion",
+      "label": "Home Aloan · 冠軍技術主文",
+      "url": "https://www.kaggle.com/competitions/home-credit-default-risk/writeups/home-aloan-1st-place-solution",
+      "locator": "特徵工程、基模型、神經網路、融合與賽後觀察"
+    },
+    {
+      "id": "recap",
+      "kind": "champion",
+      "label": "Bojan Tunguz · 賽後紀錄",
+      "url": "https://www.kaggle.com/c/home-credit-default-risk/discussion/64480",
+      "locator": "Aug 31 update，奪冠提交 CV、Public、Private"
+    },
+    {
+      "id": "phil",
+      "kind": "champion",
+      "label": "Silogram · 賽後留言",
+      "url": "https://www.kaggle.com/c/home-credit-default-risk/discussion/64480#378401",
+      "locator": "500 近鄰及 Level 4 說法"
+    },
+    {
+      "id": "notes",
+      "kind": "champion",
+      "label": "Silogram · 賽前筆記",
+      "url": "https://www.kaggle.com/c/home-credit-default-risk/discussion/58332",
+      "locator": "近期資料及本地驗證穩定性"
+    },
+    {
+      "id": "ridge",
+      "kind": "champion",
+      "label": "Bojan Tunguz · 前向選欄補充",
+      "url": "https://www.kaggle.com/c/home-credit-default-risk/discussion/64821#380846",
+      "locator": "排序、缺值與完整 k-fold"
+    },
+    {
+      "id": "leaderboard",
+      "kind": "official",
+      "label": "Kaggle · 官方雙榜",
+      "url": "https://www.kaggle.com/c/home-credit-default-risk/leaderboard",
+      "locator": "Home Aloan 隊伍 ID 1697137。Private 提交 8302987，Public 榜列提交 8303648"
+    },
+    {
+      "id": "aguiar",
+      "kind": "reference",
+      "label": "第 7 名 · Aguiar 公開管線",
+      "url": "https://github.com/js-aguiar/home-credit-default-competition",
+      "locator": "application_pipeline、previous_pipeline、previous_balance_pipeline、model"
+    },
+    {
+      "id": "neptune",
+      "kind": "reference",
+      "label": "Neptune · 公開方案",
+      "url": "https://github.com/minerva-ml/open-solution-home-credit",
+      "locator": "版本 v4～v6 的特徵、驗證及融合"
+    },
+    {
+      "id": "tenth",
+      "kind": "reference",
+      "label": "第 10 名 · 時間窗與利率",
+      "url": "https://www.kaggle.com/c/home-credit-default-risk/discussion/64598",
+      "locator": "Fatih 的分期、信用卡窗口；FuLin 的期數回歸"
+    },
+    {
+      "id": "nox",
+      "kind": "reference",
+      "label": "第 17 名 · Qinghui Ge 簡化方案",
+      "url": "https://github.com/NoxMoon/home-credit-default-risk",
+      "locator": "month-training、prev-training、ensembling.ipynb 及 README"
+    },
+    {
+      "id": "rate",
+      "kind": "reference",
+      "label": "第 2 名 · Yamamoto 利率筆記",
+      "url": "https://www.kaggle.com/c/home-credit-default-risk/discussion/64784",
+      "locator": "§1 舊貸預測期數，§3 利率跨期偏移"
+    },
+    {
+      "id": "rate-code",
+      "kind": "reference",
+      "label": "James Davis · 期數與利率產生器",
+      "url": "https://www.kaggle.com/code/lorentztrans/final-cnt-generator",
+      "locator": "LightGBM 多類分類、rate_credit、rate_goods"
+    },
+    {
+      "id": "nulls",
+      "kind": "reference",
+      "label": "Olivier Grellier · Null Importance Notebook",
+      "url": "https://www.kaggle.com/code/ogrellier/feature-selection-with-null-importances",
+      "locator": "公開特徵篩選對照，同作者獨立 Notebook"
+    },
+    {
+      "id": "porto",
+      "kind": "reference",
+      "label": "Michael Jahrer · Porto Seguro 技術說明",
+      "url": "https://www.kaggle.com/competitions/porto-seguro-safe-driver-prediction/discussion/44629",
+      "locator": "RankGauss 與表格表徵學習，另一場競賽"
+    },
+    {
+      "id": "dae",
+      "kind": "reference",
+      "label": "Peter Klauke · Home Credit DAE 方案",
+      "url": "https://github.com/pklauke/Kaggle-HomeCreditDefaultRisk",
+      "locator": "preprocessing.py、models.py、Modelling.ipynb"
+    },
+    {
+      "id": "quad",
+      "kind": "reference",
+      "label": "第 4 名 · Quad Machine 堆疊樣例",
+      "url": "https://github.com/Cirice/4th-place-Home-Credit-Default-Risk",
+      "locator": "stackers-examples 的 LightGBM／Ridge 等模型"
+    },
+    {
+      "id": "third",
+      "kind": "reference",
+      "label": "第 3 名 · alijs 與 Evgeny",
+      "url": "https://www.kaggle.com/c/home-credit-default-risk/discussion/64596",
+      "locator": "四個二層 stacker 與原始欄位"
+    },
+    {
+      "id": "eighth",
+      "kind": "reference",
+      "label": "第 8 名 · 七上八下",
+      "url": "https://www.kaggle.com/c/home-credit-default-risk/discussion/64474",
+      "locator": "將預測轉百分位的融合對照"
+    },
+    {
+      "id": "seventh",
+      "kind": "reference",
+      "label": "第 7 名 · A.Assklou／Aguiar",
+      "url": "https://www.kaggle.com/c/home-credit-default-risk/discussion/64580",
+      "locator": "13 個模型的線性堆疊"
+    }
+  ]
+}

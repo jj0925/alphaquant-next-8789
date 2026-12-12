@@ -1,0 +1,507 @@
+{
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "overview": {
+      "type": "object",
+      "description": "R1 Output Schema v1（另附）"
+    },
+    "contribution": {
+      "type": "object",
+      "properties": {
+        "primary": {
+          "enum": [
+            "探索與發現",
+            "方法與構想",
+            "實驗與比較",
+            "驗證與重現",
+            "解釋與分析",
+            "研究缺口",
+            "知識整合",
+            "資料與工具",
+            "決策與應用"
+          ]
+        },
+        "secondary": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "探索與發現",
+              "方法與構想",
+              "實驗與比較",
+              "驗證與重現",
+              "解釋與分析",
+              "研究缺口",
+              "知識整合",
+              "資料與工具",
+              "決策與應用"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 3
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 450
+        },
+        "short_label": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 5
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 36
+          },
+          "maxItems": 5
+        }
+      },
+      "required": [
+        "primary",
+        "secondary",
+        "summary",
+        "short_label",
+        "topics"
+      ],
+      "additionalProperties": false
+    },
+    "arm": {
+      "type": "object",
+      "properties": {
+        "abstract": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1400
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "background": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1400
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "hypothesis_value": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1400
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "methods": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1400
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1400
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "discussion_limits": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1400
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "conclusion": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1400
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1400
+          },
+          "minItems": 1,
+          "maxItems": 6
+        }
+      },
+      "required": [
+        "abstract",
+        "background",
+        "hypothesis_value",
+        "methods",
+        "results",
+        "discussion_limits",
+        "conclusion",
+        "references"
+      ],
+      "additionalProperties": false
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^R[1-9][0-9]*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 140
+          },
+          "event": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "event",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 16
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^C[1-9][0-9]*$"
+          },
+          "kind": {
+            "enum": [
+              "observation",
+              "inference",
+              "hypothesis"
+            ]
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^R[1-9][0-9]*$"
+            },
+            "minItems": 0,
+            "maxItems": 16
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ref": {
+                  "type": "string",
+                  "pattern": "^R[1-9][0-9]*$"
+                },
+                "row": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "column": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "ref",
+                "row",
+                "column",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 16
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "evidence": {
+                  "type": "string",
+                  "pattern": "^E[1-9][0-9]*$"
+                },
+                "relation": {
+                  "enum": [
+                    "supports",
+                    "refutes",
+                    "limits"
+                  ]
+                }
+              },
+              "required": [
+                "evidence",
+                "relation"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 8
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "statement",
+          "refs",
+          "cells",
+          "links"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 16
+    },
+    "artifact_manifest": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "local_id": {
+            "type": "string",
+            "pattern": "^A[1-9][0-9]*$"
+          },
+          "kind": {
+            "enum": [
+              "code",
+              "model",
+              "dataset",
+              "figure",
+              "experiment",
+              "document",
+              "other"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "visual": {
+            "type": "string",
+            "pattern": "^V[1-9][0-9]*$"
+          }
+        },
+        "required": [
+          "local_id",
+          "kind",
+          "title",
+          "purpose",
+          "visual"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 3
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^E[1-9][0-9]*$"
+          },
+          "type": {
+            "enum": [
+              "query"
+            ]
+          },
+          "ref": {
+            "type": "string",
+            "pattern": "^R[1-9][0-9]*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 90
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 230
+          },
+          "observation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320
+          },
+          "limitation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 250
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "ref",
+          "name",
+          "question",
+          "observation",
+          "limitation"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 8
+    },
+    "visuals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^V[1-9][0-9]*$"
+          },
+          "evidence": {
+            "type": "string",
+            "pattern": "^E[1-9][0-9]*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "caption": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "metric": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "category_label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "metric_label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "scale": {
+            "enum": [
+              "identity",
+              "percent"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "digits": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "chart": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "evidence",
+          "title",
+          "caption",
+          "category",
+          "metric",
+          "category_label",
+          "metric_label",
+          "scale",
+          "unit",
+          "digits",
+          "chart"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 3
+    }
+  },
+  "required": [
+    "title",
+    "overview",
+    "contribution",
+    "arm",
+    "references",
+    "claims",
+    "artifact_manifest",
+    "evidence",
+    "visuals"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

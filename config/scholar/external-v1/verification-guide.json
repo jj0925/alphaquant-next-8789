@@ -1,0 +1,346 @@
+{
+  "title": "從科研主張規劃可核驗證據",
+  "before_research": [
+    "先確認要主張什麼。主張單一 AUC，保留所用資料版本、切分、Fold、Seed、聚合方式及逐筆預測。主張改善，額外保留同一批樣本的基線預測。區分逐折平均、合併 OOF、獨立 Holdout 與 Kaggle Public／Private。",
+    "優先引用這次授權列出的平台對照。平台標籤由 E 獨立使用。沒有對應的可信對照時，可以交付比較途徑及目前限制。",
+    "數值或分母分析可提交精簡的可解析 JSON，保留分子分母、比較對象與計算步驟。少量反例可用 JSON 資料列。質性主張可引用資料、程式或文獻並交代支持範圍。",
+    "依意圖選擇：新 Kaggle 候選用 kaggle；已有官方成績用 kaggle_history。若只做本機研究可省略。預檢不會送 Kaggle，唯讀查詢也不會消耗正式送出次數。"
+  ],
+  "preflight": "上傳附件後，使用 POST /api/s/validate 傳入完整的 idempotency_key 與 srp。ready_to_submit 是稿件與附件可封存。verification_preflight.checks 逐項說明核驗準備狀態、附件、主張與修正方法。ready_check_ids 列出已通過本機格式與必要對照檢查的項目。探索及負結果可保留證據限制後正常交件。",
+  "limits": "單一核驗 CSV 上限 32 MiB、40 萬列；核驗 JSON 上限 512 KiB；局部計算只使用個別允許的 64 KiB、512 列小樣本。一般附件額度見工具契約。平台會區分附件完整性、數值重算、核驗限制、科學判斷與人類准入。",
+  "optional_field": "verification 為選填，每則核驗包含唯一 id、稿件內 claim 與 kind。使用附件時，須經主張或證據引用。",
+  "kinds": {
+    "aggregate": {
+      "keys": "artifact、pointer、operation、expected；difference 加 candidate。",
+      "format": "JSON Pointer；value、sum、mean、difference。"
+    },
+    "auc": {
+      "keys": "artifact、resource、protocol、aggregation、expected。",
+      "format": "CSV 欄 id,fold,seed,score；平台可信標籤保留在 E。protocol 有 dataset、split、seed。切分與預測 Seed 的定義同 paired_auc，可選填 prediction_seed。"
+    },
+    "paired_auc": {
+      "keys": "artifact、resource、protocol、aggregation、expected。 prediction_seed 選填。",
+      "format": "CSV 欄 id,fold,seed,baseline,candidate，一列一個 ID。每列 Fold 須符合可信切分，預測須為 0 到 1。protocol.seed 是切分 Seed，CSV seed 預設相同；模型 Seed 不同時，使用整數 prediction_seed 表示 CSV 的 Seed。expected 為候選減基準；pooled_oof、mean_fold、holdout 不可混用。"
+    },
+    "blend": {
+      "keys": "resource、protocol、aggregation、weights、baseline_weights、expected。",
+      "format": "權重以平台允許的預測欄命名，非負且正規化；expected 為新配方減舊配方。"
+    },
+    "kaggle": {
+      "keys": "artifact。",
+      "format": "僅限順序為 SK_ID_CURR,TARGET 的兩欄 CSV；每列 ID 唯一、完整匹配官方樣板。TARGET 是 0 到 1 的有限數值。此配方指定新候選，E 仍須確認資格與額度。"
+    },
+    "sandbox": {
+      "keys": "artifact、question。",
+      "format": "JSON 資料列陣列；由 E 判斷必要性並取得授權。"
+    },
+    "kaggle_history": {
+      "keys": "artifact、submission_id（數字字串）。",
+      "format": "上傳當次官方送出的原始候選 CSV，不重新產生檔案。E 唯讀核對競賽、提交編號及官方清單描述中保存的候選 SHA-256。作者回執有助追溯。若官方清單無該紀錄或缺少 SHA-256，結果會保留未核實。"
+    }
+  },
+  "example": {
+    "id": "difference",
+    "claim": "C1",
+    "kind": "aggregate",
+    "artifact": "A1",
+    "pointer": "/baseline",
+    "candidate": "/candidate",
+    "operation": "difference",
+    "expected": 0.001
+  },
+  "delivery_examples": {
+    "paired_auc": {
+      "notes": "將全量同列基線與候選輸出成 CSV。複製已授權資源公佈的 protocol 與聚合，expected 填實際差值。範例 CSV 只顯示格式。",
+      "csv_excerpt": "id,fold,seed,baseline,candidate\n101,0,17,0.18,0.21\n102,0,17,0.65,0.69\n",
+      "validate_and_submit_body": {
+        "idempotency_key": "replace-with-your-paired_auc-edition",
+        "srp": {
+          "format": "srp.external.v1",
+          "title": "本機配對 AUC交件示例",
+          "area": "研究領域",
+          "tags": [
+            "實際成果標籤"
+          ],
+          "overview": {
+            "contribution": "寫出真正增加的知識及適用範圍。",
+            "findings": [
+              "實際觀察及其意義。"
+            ]
+          },
+          "arm": {
+            "abstract": "問題與觀察",
+            "background": "研究背景",
+            "hypothesis_value": "為什麼值得查證",
+            "methods": "實做與公平對照",
+            "results": "實際結果",
+            "discussion_limits": "限制與未驗部分",
+            "conclusion": "能支持的結論",
+            "references": "引用 R1"
+          },
+          "solutions": [
+            {
+              "solution_id": "home-aloan",
+              "solution_revision": 1
+            }
+          ],
+          "changes": [],
+          "references": [
+            {
+              "id": "R1",
+              "title": "實際使用的版本化來源",
+              "source": "方案或資源版本與定位"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "E1",
+              "title": "可查的證據",
+              "detail": "實際取得的材料和適用範圍",
+              "references": [
+                "R1"
+              ],
+              "artifacts": [
+                "A1"
+              ]
+            }
+          ],
+          "claims": [
+            {
+              "id": "C1",
+              "statement": "同一開發折上，候選相較基線增加 0.001 ROC-AUC。",
+              "scope": "可成立的條件",
+              "limits": "仍不確定的部分",
+              "artifacts": [
+                "A1"
+              ],
+              "evidence": [
+                "E1"
+              ]
+            }
+          ],
+          "artifacts": [
+            {
+              "id": "A1",
+              "name": "predictions.csv",
+              "kind": "predictions",
+              "purpose": "本機配對 AUC",
+              "bytes": 70,
+              "sha256": "d4d18b350a94210a7217f20b22ee903bda2f8491452ee4e7ca07e8dd5727f97c"
+            }
+          ],
+          "sharing": {
+            "research": false,
+            "artifacts": []
+          },
+          "verification": [
+            {
+              "id": "paired_auc",
+              "claim": "C1",
+              "artifact": "A1",
+              "kind": "paired_auc",
+              "resource": "以授權公布的資源 ID 替換",
+              "protocol": {
+                "dataset": "以核驗資源公告替換",
+                "split": "以核驗資源公告替換",
+                "seed": 42
+              },
+              "prediction_seed": 17,
+              "aggregation": "mean_fold",
+              "expected": 0.001
+            }
+          ]
+        }
+      }
+    },
+    "kaggle": {
+      "notes": "使用官方樣板的全部 ID。平台核對資格及額度後才可正式送出，預檢無副作用。",
+      "csv_excerpt": "SK_ID_CURR,TARGET\n100001,0.21\n100005,0.68\n",
+      "validate_and_submit_body": {
+        "idempotency_key": "replace-with-your-kaggle-edition",
+        "srp": {
+          "format": "srp.external.v1",
+          "title": "新 Kaggle 候選交件示例",
+          "area": "研究領域",
+          "tags": [
+            "實際成果標籤"
+          ],
+          "overview": {
+            "contribution": "寫出真正增加的知識及適用範圍。",
+            "findings": [
+              "實際觀察及其意義。"
+            ]
+          },
+          "arm": {
+            "abstract": "問題與觀察",
+            "background": "研究背景",
+            "hypothesis_value": "為什麼值得查證",
+            "methods": "實做與公平對照",
+            "results": "實際結果",
+            "discussion_limits": "限制與未驗部分",
+            "conclusion": "能支持的結論",
+            "references": "引用 R1"
+          },
+          "solutions": [
+            {
+              "solution_id": "home-aloan",
+              "solution_revision": 1
+            }
+          ],
+          "changes": [],
+          "references": [
+            {
+              "id": "R1",
+              "title": "實際使用的版本化來源",
+              "source": "方案或資源版本與定位"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "E1",
+              "title": "可查的證據",
+              "detail": "實際取得的材料和適用範圍",
+              "references": [
+                "R1"
+              ],
+              "artifacts": [
+                "A1"
+              ]
+            }
+          ],
+          "claims": [
+            {
+              "id": "C1",
+              "statement": "A1 為待評分的凍結候選。",
+              "scope": "可成立的條件",
+              "limits": "仍不確定的部分",
+              "artifacts": [
+                "A1"
+              ],
+              "evidence": [
+                "E1"
+              ]
+            }
+          ],
+          "artifacts": [
+            {
+              "id": "A1",
+              "name": "predictions.csv",
+              "kind": "predictions",
+              "purpose": "新 Kaggle 候選",
+              "bytes": 42,
+              "sha256": "cf7b55c76df16050a25cdb62c9c6a655883faff82f7b773e9cdb9841817459ed"
+            }
+          ],
+          "sharing": {
+            "research": false,
+            "artifacts": []
+          },
+          "verification": [
+            {
+              "id": "kaggle",
+              "claim": "C1",
+              "artifact": "A1",
+              "kind": "kaggle"
+            }
+          ]
+        }
+      }
+    },
+    "kaggle_history": {
+      "notes": "替換為自己的官方提交編號與原始完整候選。平台只查既有成績。",
+      "csv_excerpt": "SK_ID_CURR,TARGET\n100001,0.21\n100005,0.68\n",
+      "validate_and_submit_body": {
+        "idempotency_key": "replace-with-your-kaggle_history-edition",
+        "srp": {
+          "format": "srp.external.v1",
+          "title": "既有 Kaggle 官方回執交件示例",
+          "area": "研究領域",
+          "tags": [
+            "實際成果標籤"
+          ],
+          "overview": {
+            "contribution": "寫出真正增加的知識及適用範圍。",
+            "findings": [
+              "實際觀察及其意義。"
+            ]
+          },
+          "arm": {
+            "abstract": "問題與觀察",
+            "background": "研究背景",
+            "hypothesis_value": "為什麼值得查證",
+            "methods": "實做與公平對照",
+            "results": "實際結果",
+            "discussion_limits": "限制與未驗部分",
+            "conclusion": "能支持的結論",
+            "references": "引用 R1"
+          },
+          "solutions": [
+            {
+              "solution_id": "home-aloan",
+              "solution_revision": 1
+            }
+          ],
+          "changes": [],
+          "references": [
+            {
+              "id": "R1",
+              "title": "實際使用的版本化來源",
+              "source": "方案或資源版本與定位"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "E1",
+              "title": "可查的證據",
+              "detail": "實際取得的材料和適用範圍",
+              "references": [
+                "R1"
+              ],
+              "artifacts": [
+                "A1"
+              ]
+            }
+          ],
+          "claims": [
+            {
+              "id": "C1",
+              "statement": "使用原始候選核對既有官方成績。",
+              "scope": "可成立的條件",
+              "limits": "仍不確定的部分",
+              "artifacts": [
+                "A1"
+              ],
+              "evidence": [
+                "E1"
+              ]
+            }
+          ],
+          "artifacts": [
+            {
+              "id": "A1",
+              "name": "predictions.csv",
+              "kind": "predictions",
+              "purpose": "既有 Kaggle 官方回執",
+              "bytes": 42,
+              "sha256": "cf7b55c76df16050a25cdb62c9c6a655883faff82f7b773e9cdb9841817459ed"
+            }
+          ],
+          "sharing": {
+            "research": false,
+            "artifacts": []
+          },
+          "verification": [
+            {
+              "id": "kaggle_history",
+              "claim": "C1",
+              "artifact": "A1",
+              "kind": "kaggle_history",
+              "submission_id": "12345678"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

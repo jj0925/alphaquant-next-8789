@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-14",
+  "public_network_scope": "GitHub official repository metadata, source text and documentation inspection only",
+  "source_fetch_notes": [
+    {
+      "url": "https://raw.githubusercontent.com/microsoft/qlib/2fb9380b342556ddb50a4b24e4fe8655d548b2b8/qlib/workflow/cli.py",
+      "status": 404,
+      "meaning": "This path is absent at the older worker commit. Do not apply current tree layout to that commit.",
+      "resolution": "Runtime trainer call chain inspected in qlib/model/trainer.py; current CLI inspection kept separate."
+    }
+  ],
+  "environment_notes": [
+    "Initial interactive PowerShell inventory stalled during command discovery/WSL-related inventory and was cancelled; no availability claim derived from it.",
+    "Replacement subprocess probes impose 8-second timeouts and persist actual output in environment.json.",
+    "luna not found on PATH is not proof of model unavailability; old read-only driver invokes Codex CLI with gpt-6-luna.",
+    "No upstream imports, health_check, prepare, code generation, image pull, data download, service start or CLI research session."
+  ],
+  "delivery_validation_notes": [
+    "Initial verification failed because its own output link was not yet created and Python Windows text-mode stdin added CR to Git check-ignore paths.",
+    "Initial result preserved in workspace-verification-initial.json; verifier now creates its output placeholder and uses NUL-delimited binary stdin for Git ignore checks.",
+    "This was a delivery verification script issue; no upstream or research execution was involved."
+  ],
+  "counts_this_phase": {
+    "research_llm_sessions": 0,
+    "model_fit_attempts": 0,
+    "backtests": 0,
+    "dataset_downloads": 0,
+    "model_or_image_downloads": 0,
+    "upstream_dependencies_installed": 0,
+    "publications_or_pushes": 0
+  },
+  "count_scope": "Research execution initiated by this task; excludes the engineering assistant conversation and small public source-text downloads."
+}

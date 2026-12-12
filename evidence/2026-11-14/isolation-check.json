@@ -1,0 +1,10 @@
+{
+  "old_root": "C:\\python_practice\\alphaquant-commons",
+  "new_root": "C:\\python_practice\\alphaquant-participatory",
+  "scope": "tracked porcelain status compared with first read-only inventory; not a full byte-for-byte snapshot or untracked-file audit",
+  "tracked_status_matches_initial_inventory": true,
+  "tracked_dirty_paths_count": 21,
+  "status_sha256": "4d65e44fbe7a90daa176973fbb7e4fd0cd1153c8dc699256545d94a8786629c7",
+  "old_repo_write_commands_by_this_task": 0,
+  "empty_old_nested_directory_preserved": true
+}

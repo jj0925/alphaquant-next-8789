@@ -1,0 +1,63 @@
+{
+ "schema": "verification-inputs.v1",
+ "resources": {},
+ "kaggle": {
+  "allow_submit": false,
+  "trusted_receipts": {
+   "873f0d92cc9f929c993f32daf37110f09c0b5965c473cee994e93b4cc262e03e": {
+    "id": "59169590",
+    "submitted": "2026-11-30 18:03:12.860000",
+    "state": "COMPLETE",
+    "public": 0.80193,
+    "private": 0.79871,
+    "candidate_sha256": "873f0d92cc9f929c993f32daf37110f09c0b5965c473cee994e93b4cc262e03e",
+    "competition": "home-credit-default-risk"
+   },
+   "6ff9f9d2d19b927be974d95b35318ffb752267a1755b5fdc31db5e0e0114d180": {
+    "id": "59205880",
+    "submitted": "2026-12-01 12:25:33.707000",
+    "state": "COMPLETE",
+    "public": 0.80201,
+    "private": 0.79914,
+    "candidate_sha256": "6ff9f9d2d19b927be974d95b35318ffb752267a1755b5fdc31db5e0e0114d180",
+    "competition": "home-credit-default-risk"
+   },
+   "c488741a5d7c84c6d9764f276e69e70a16c97b704d89662484e69becf7562d58": {
+    "id": "59097625",
+    "submitted": "2026-11-29T10:13:45.860Z",
+    "state": "scored",
+    "public": 0.79934,
+    "private": 0.79647,
+    "candidate_sha256": "c488741a5d7c84c6d9764f276e69e70a16c97b704d89662484e69becf7562d58",
+    "competition": "home-credit-default-risk"
+   }
+  }
+ },
+ "progress_curation": {
+  "topics": [
+   {
+    "title": "一支模型降權，融合會變好嗎？",
+    "steps": [
+     {
+      "revision": "cbcf24dc955d434480f4185a11a1b708",
+      "claim": "C1",
+      "label": "P13 權重重播",
+      "finding": "只將 XGBoost 的權重由 1 降至 0.5，作者的既存 OOF 重播沒有改善。結論限於四分支與該組預測。",
+      "supplement": {
+       "baseline": 0.7969748511170246,
+       "candidate": 0.7969489904489286,
+       "rows": 246008,
+       "method": "development pooled OOF"
+      }
+     }
+    ]
+   }
+  ],
+  "unsubmitted": {
+   "revision": "5ee4799d7d0c4656a2f25c082bfcc48c",
+   "claim": "C4",
+   "label": "舊貸早期逾期殘差",
+   "method": "用固定配方比較早期逾期殘差。再次檢查已用過的 Holdout，未達預先設定的提交條件。"
+  }
+ }
+}

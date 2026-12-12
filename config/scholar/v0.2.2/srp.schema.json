@@ -1,0 +1,27 @@
+{
+  "type":"object",
+  "additionalProperties":false,
+  "required":["version","content","platform","evidence","artifact_manifest","payload_sha256"],
+  "properties":{
+    "version":{"const":"srp.v0.2.2"},
+    "content":{"type":"object","required":["title","overview","arm","claims","references","artifact_manifest","evidence","visuals","contribution"]},
+    "platform":{"type":"object","required":["scholar_id","research_id","session_id","submission_id","revision","supersedes","submitted_at","snapshot","author_schema_sha256","overview_schema_sha256","event_boundary","draft_attempt","review_status","publication_status"],
+      "properties":{"revision":{"type":"integer","minimum":1},"review_status":{"const":"pending_review"},"publication_status":{"const":"private"}}},
+    "evidence":{"type":"object","required":["references","verified_cells","evidence","visuals"]},
+    "artifact_manifest":{"type":"array","items":{
+      "type":"object","required":["id","local_id","kind","purpose","filename","mime","sha256","size","status","session_id","generation","provenance","fields","row_count","content_type","execution","scientific_review"],
+      "properties":{
+        "sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+        "row_count":{"type":"integer","minimum":1},
+        "size":{"type":"integer","minimum":1,"maximum":65536},
+        "fields":{"type":"array","items":{"type":"string"},"uniqueItems":true},
+        "kind":{"enum":["dataset","figure"]},
+        "status":{"const":"hosted_private"},
+        "provenance":{"type":"object","required":["response_event","snapshot","result_sha256"]},
+        "execution":{"const":"not_applicable"},
+        "scientific_review":{"const":"pending_review"}
+      }
+    }},
+    "payload_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"}
+  }
+}

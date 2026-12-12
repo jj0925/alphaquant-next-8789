@@ -1,0 +1,40 @@
+{
+  "title": "Home Credit Default Risk · 2018",
+  "goal": "以申請當下可得資訊研究償付風險與二元違約，也可研究資料品質、穩健性、可重現性與效率。",
+  "key": "SK_ID_CURR 是申請鍵。查清歷史表的連接鍵、時間截止與分母後再聚合。",
+  "tables": [
+    [
+      "application_train、application_test",
+      "一列一申請。AMT_CREDIT 為信用金額，AMT_ANNUITY 為年金，EXT_SOURCE_* 為外部評分。訓練表有 TARGET，官方 test 無此標籤。"
+    ],
+    [
+      "bureau",
+      "一列一筆外部信用紀錄，由 SK_ID_BUREAU 接 bureau_balance。DAYS_CREDIT 為相對日。"
+    ],
+    [
+      "bureau_balance",
+      "每筆外部信用的月度狀態；MONTHS_BALANCE、STATUS 為月份及狀態。"
+    ],
+    [
+      "previous_application",
+      "一列一筆往期申請，SK_ID_PREV 識別往期申請。"
+    ],
+    [
+      "POS_CASH_balance",
+      "POS／現金歷史帳戶的月度快照，例如 MONTHS_BALANCE、SK_DPD。"
+    ],
+    [
+      "credit_card_balance",
+      "信用卡帳戶月度快照，例如 AMT_BALANCE、AMT_CREDIT_LIMIT_ACTUAL。"
+    ],
+    [
+      "installments_payments",
+      "期款及還款紀錄，例 DAYS_INSTALMENT、DAYS_ENTRY_PAYMENT、AMT_INSTALMENT、AMT_PAYMENT。"
+    ]
+  ],
+  "evaluation": [
+    "母版開發 OOF 是固定分層五折的折外預測。用同列、同折及同量尺作局部比較。分開報告開發、獨立 Holdout、官方測試和歷史排行榜。",
+    "一般授權只能取得可公開給已授權研究者的資源。本機受限模式另須人類授權。使用索引中標示 available 的資源，不經此入口取得 Holdout 標籤、官方 test 或受限原始資料。"
+  ],
+  "dictionary": "https://www.kaggle.com/competitions/home-credit-default-risk/data"
+}

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+
+review/materials.* binary
+review/seed/** -text

@@ -1,0 +1,617 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "gpu-baseline",
+      "state": "reviewed",
+      "node": "d6f31c3b1c55422899cac90b752a5fbc",
+      "summary": "七支模型融合。這輪的凍結官方預測成為兩次後續突破的起點。",
+      "evidence": [
+        {
+          "revision": "d6f31c3b1c55422899cac90b752a5fbc",
+          "srp_sha256": "8bbc788e9bad12c38b8e9c8abffa14ccb8d7bda99b437ecbd8621c9f8b7fe6ae",
+          "artifact": "A2",
+          "sha256": "502214522e48dd956065843feebde2d1e9ac3ff9139b09e01c2512b6b279cef4",
+          "claim": "C1"
+        },
+        {
+          "revision": "d6f31c3b1c55422899cac90b752a5fbc",
+          "srp_sha256": "8bbc788e9bad12c38b8e9c8abffa14ccb8d7bda99b437ecbd8621c9f8b7fe6ae",
+          "artifact": "A5",
+          "sha256": "2d3feb432b58d8327b14e797e35226dd5db898f54e60d2d585e35550ebb11406"
+        }
+      ],
+      "label": "GPU 七分支融合",
+      "action": "結合樹模型、MLP 與 DAE",
+      "finding": "開發集增量多數未在保留組重現",
+      "handoff": "封存七分支配方及官方預測。資源目錄另發布開發重播包。"
+    },
+    {
+      "id": "credit-proxy",
+      "state": "reviewed",
+      "node": "b46cc1602f504b07a71d3191f686f417",
+      "summary": "保留前一輪的官方預測，加入用貸款歷史估計外部信用分數的代理分支。",
+      "evidence": [
+        {
+          "revision": "b46cc1602f504b07a71d3191f686f417",
+          "srp_sha256": "7ece820038daad68f32bcabe283edb6d66754adad54df365bc35e7eb5e5698fc",
+          "artifact": "A1",
+          "sha256": "194c108fb9627d83d31e90d60f69c3c5167e3bac75f0e3eac84b2c6388c4ae7b",
+          "location": "official_refit.py"
+        },
+        {
+          "revision": "b46cc1602f504b07a71d3191f686f417",
+          "srp_sha256": "7ece820038daad68f32bcabe283edb6d66754adad54df365bc35e7eb5e5698fc",
+          "artifact": "A3",
+          "sha256": "4028725e9d3ef9b3bdb041e429a3bf5baf3c4d00fb15f7ba869319c8f9def114"
+        }
+      ],
+      "label": "信用分數代理",
+      "action": "由貸款歷史推估外部評分",
+      "finding": "外部評分缺失時仍可補充訊號",
+      "handoff": "封存代理分支程式、對照結果與官方候選。"
+    },
+    {
+      "id": "masked-tabm",
+      "state": "reviewed",
+      "node": "1ce3350952494822800f4b5d70dd0a35",
+      "summary": "保留上一輪官方預測，加入同時學習推估外部信用分數的 TabM 分支。",
+      "evidence": [
+        {
+          "revision": "1ce3350952494822800f4b5d70dd0a35",
+          "srp_sha256": "4097006494bb3e2cdad139db5fa894b277edb921d8c1984c982821efc6cf0996",
+          "artifact": "A1",
+          "sha256": "3a7b1931f09d4a2178c587ecb85afb7018d47da3479f663e869e3a2415e1452d",
+          "location": "stage-kaggle/frozen_recipe.json"
+        },
+        {
+          "revision": "1ce3350952494822800f4b5d70dd0a35",
+          "srp_sha256": "4097006494bb3e2cdad139db5fa894b277edb921d8c1984c982821efc6cf0996",
+          "artifact": "A6",
+          "sha256": "e0e6ff6ed8adc30544f19c4626ee69d5dfb4f85edf36bb716c0215359c93e606"
+        }
+      ],
+      "label": "信用分數輔助 TabM",
+      "action": "加入輔助學習的 TabM 分支",
+      "finding": "Private 上升，Public 小幅下降",
+      "handoff": "封存凍結配方、兩種 TabM 對照及逐筆預測。"
+    },
+    {
+      "id": "residual-stopped",
+      "state": "reviewed",
+      "node": "5ee4799d7d0c4656a2f25c082bfcc48c",
+      "summary": "舊貸逾期殘差的保留組區間跨零。研究依事前規則停止官方重訓，保留了方法與對照結果。",
+      "evidence": [
+        {
+          "revision": "5ee4799d7d0c4656a2f25c082bfcc48c",
+          "srp_sha256": "2291c3929d8718a37d130d06ffef6a0d39b3bd15a13c365b155faefe114357ee",
+          "artifact": "A1",
+          "sha256": "5c731e3e94611d4473902026e7ca54d72d3aa03f343f70803ac81471ae30dda7"
+        }
+      ],
+      "label": "舊貸逾期殘差",
+      "action": "用舊貸模型建立殘差信號",
+      "finding": "依事前規則停止官方重訓"
+    },
+    {
+      "id": "window-reconsidered",
+      "state": "reviewed",
+      "node": "2b8f811212db436898626ec4abe7aac1",
+      "summary": "後續消融指出，近期訊號看似無效，可能和基線已含全期聚合有關。",
+      "evidence": [
+        {
+          "revision": "2b8f811212db436898626ec4abe7aac1",
+          "srp_sha256": "1c2623b4e84d347d0069ea18f1ee5b1bb19922add9c557e92f0973e7beb87b2a",
+          "artifact": "A3",
+          "sha256": "64e0066617aa1536476fdd88122093775dce2ef067809728c18732073515c472"
+        }
+      ],
+      "label": "近期還款窗口",
+      "action": "比較全期聚合與時間衰減",
+      "finding": "全期統計吸收近期訊號"
+    },
+    {
+      "id": "gpu-to-proxy-use",
+      "state": "reviewed",
+      "parent": "d6f31c3b1c55422899cac90b752a5fbc",
+      "node": "b46cc1602f504b07a71d3191f686f417",
+      "kind": "reuse",
+      "summary": "保留原官方候選每列分數的 88%，加入代理分支百分位排名 12%。封存的上游候選與原件位元相同。以留存預測核對 48,744 列，最大誤差小於 1.14×10⁻⁸。",
+      "evidence": [
+        {
+          "revision": "d6f31c3b1c55422899cac90b752a5fbc",
+          "srp_sha256": "8bbc788e9bad12c38b8e9c8abffa14ccb8d7bda99b437ecbd8621c9f8b7fe6ae",
+          "artifact": "A5",
+          "sha256": "2d3feb432b58d8327b14e797e35226dd5db898f54e60d2d585e35550ebb11406"
+        },
+        {
+          "revision": "b46cc1602f504b07a71d3191f686f417",
+          "srp_sha256": "7ece820038daad68f32bcabe283edb6d66754adad54df365bc35e7eb5e5698fc",
+          "artifact": "A1",
+          "sha256": "194c108fb9627d83d31e90d60f69c3c5167e3bac75f0e3eac84b2c6388c4ae7b",
+          "location": "official_refit.py"
+        },
+        {
+          "revision": "1ce3350952494822800f4b5d70dd0a35",
+          "srp_sha256": "4097006494bb3e2cdad139db5fa894b277edb921d8c1984c982821efc6cf0996",
+          "artifact": "A5",
+          "sha256": "0c7efd48f79451006e0b1293254bf107090c19e7d1dce4ea51b34ed89a81c858",
+          "location": "official/59375600.raw"
+        }
+      ],
+      "caption": "重用前版預測",
+      "visual": {
+        "type": "blend",
+        "parts": [
+          {
+            "label": "前版官方預測",
+            "weight": 88
+          },
+          {
+            "label": "信用分數代理",
+            "weight": 12
+          }
+        ]
+      }
+    },
+    {
+      "id": "gpu-to-proxy-change",
+      "state": "reviewed",
+      "parent": "d6f31c3b1c55422899cac90b752a5fbc",
+      "node": "b46cc1602f504b07a71d3191f686f417",
+      "kind": "change",
+      "summary": "加入以貸款歷史估計外部信用分數的代理分支。權重描述候選如何組成。",
+      "evidence": [
+        {
+          "revision": "d6f31c3b1c55422899cac90b752a5fbc",
+          "srp_sha256": "8bbc788e9bad12c38b8e9c8abffa14ccb8d7bda99b437ecbd8621c9f8b7fe6ae",
+          "artifact": "A5",
+          "sha256": "2d3feb432b58d8327b14e797e35226dd5db898f54e60d2d585e35550ebb11406"
+        },
+        {
+          "revision": "b46cc1602f504b07a71d3191f686f417",
+          "srp_sha256": "7ece820038daad68f32bcabe283edb6d66754adad54df365bc35e7eb5e5698fc",
+          "artifact": "A1",
+          "sha256": "194c108fb9627d83d31e90d60f69c3c5167e3bac75f0e3eac84b2c6388c4ae7b",
+          "location": "official_refit.py"
+        }
+      ]
+    },
+    {
+      "id": "proxy-to-tabm-use",
+      "state": "reviewed",
+      "parent": "b46cc1602f504b07a71d3191f686f417",
+      "node": "1ce3350952494822800f4b5d70dd0a35",
+      "kind": "reuse",
+      "summary": "保留 0.80141 候選每列分數的 88%，加入輔助 TabM 排名 12%。封存的前序候選與原件位元相同。以留存預測核對 48,744 列，最大誤差小於 1.14×10⁻⁸。",
+      "evidence": [
+        {
+          "revision": "b46cc1602f504b07a71d3191f686f417",
+          "srp_sha256": "7ece820038daad68f32bcabe283edb6d66754adad54df365bc35e7eb5e5698fc",
+          "artifact": "A3",
+          "sha256": "4028725e9d3ef9b3bdb041e429a3bf5baf3c4d00fb15f7ba869319c8f9def114"
+        },
+        {
+          "revision": "1ce3350952494822800f4b5d70dd0a35",
+          "srp_sha256": "4097006494bb3e2cdad139db5fa894b277edb921d8c1984c982821efc6cf0996",
+          "artifact": "A1",
+          "sha256": "3a7b1931f09d4a2178c587ecb85afb7018d47da3479f663e869e3a2415e1452d",
+          "location": "stage-kaggle/frozen_recipe.json"
+        },
+        {
+          "revision": "1ce3350952494822800f4b5d70dd0a35",
+          "srp_sha256": "4097006494bb3e2cdad139db5fa894b277edb921d8c1984c982821efc6cf0996",
+          "artifact": "A5",
+          "sha256": "0c7efd48f79451006e0b1293254bf107090c19e7d1dce4ea51b34ed89a81c858",
+          "location": "stage-kaggle/paired_predictions.parquet"
+        }
+      ],
+      "caption": "重用前版預測",
+      "visual": {
+        "type": "blend",
+        "parts": [
+          {
+            "label": "前版官方預測",
+            "weight": 88
+          },
+          {
+            "label": "輔助 TabM 排名",
+            "weight": 12
+          }
+        ]
+      }
+    },
+    {
+      "id": "proxy-to-tabm-acquire",
+      "state": "reviewed",
+      "parent": "b46cc1602f504b07a71d3191f686f417",
+      "node": "1ce3350952494822800f4b5d70dd0a35",
+      "kind": "acquisition",
+      "summary": "後續稿的受限封存包保存了前序候選原件。這能核對實際持有。傳送通道無對應逐檔回執。",
+      "evidence": [
+        {
+          "revision": "b46cc1602f504b07a71d3191f686f417",
+          "srp_sha256": "7ece820038daad68f32bcabe283edb6d66754adad54df365bc35e7eb5e5698fc",
+          "artifact": "A3",
+          "sha256": "4028725e9d3ef9b3bdb041e429a3bf5baf3c4d00fb15f7ba869319c8f9def114"
+        },
+        {
+          "revision": "1ce3350952494822800f4b5d70dd0a35",
+          "srp_sha256": "4097006494bb3e2cdad139db5fa894b277edb921d8c1984c982821efc6cf0996",
+          "artifact": "A5",
+          "sha256": "0c7efd48f79451006e0b1293254bf107090c19e7d1dce4ea51b34ed89a81c858",
+          "location": "official/candidate.csv"
+        }
+      ]
+    },
+    {
+      "id": "proxy-to-tabm-change",
+      "state": "reviewed",
+      "parent": "b46cc1602f504b07a71d3191f686f417",
+      "node": "1ce3350952494822800f4b5d70dd0a35",
+      "kind": "change",
+      "summary": "新增輔助學習分支與普通 TabM 本機對照。官方候選的其餘輸入沿用上一輪預測。",
+      "evidence": [
+        {
+          "revision": "b46cc1602f504b07a71d3191f686f417",
+          "srp_sha256": "7ece820038daad68f32bcabe283edb6d66754adad54df365bc35e7eb5e5698fc",
+          "artifact": "A3",
+          "sha256": "4028725e9d3ef9b3bdb041e429a3bf5baf3c4d00fb15f7ba869319c8f9def114"
+        },
+        {
+          "revision": "1ce3350952494822800f4b5d70dd0a35",
+          "srp_sha256": "4097006494bb3e2cdad139db5fa894b277edb921d8c1984c982821efc6cf0996",
+          "artifact": "A1",
+          "sha256": "3a7b1931f09d4a2178c587ecb85afb7018d47da3479f663e869e3a2415e1452d",
+          "location": "stage-kaggle/frozen_recipe.json"
+        }
+      ]
+    },
+    {
+      "id": "gpu-to-tabm-authorized",
+      "state": "reviewed",
+      "parent": "d6f31c3b1c55422899cac90b752a5fbc",
+      "node": "1ce3350952494822800f4b5d70dd0a35",
+      "kind": "authorization",
+      "summary": "這次研究授權釘選了 GPU 的開發重播衍生包與彙總結果。範圍不包含官方候選或 Holdout。",
+      "evidence": [
+        {
+          "revision": "d6f31c3b1c55422899cac90b752a5fbc",
+          "srp_sha256": "8bbc788e9bad12c38b8e9c8abffa14ccb8d7bda99b437ecbd8621c9f8b7fe6ae",
+          "artifact": "A1",
+          "sha256": "b5d5b50f224365cce2a8b0131dfbd83017c03cf506de15abbcebc1617aac7bf7"
+        },
+        {
+          "revision": "1ce3350952494822800f4b5d70dd0a35",
+          "srp_sha256": "4097006494bb3e2cdad139db5fa894b277edb921d8c1984c982821efc6cf0996",
+          "artifact": "A4",
+          "sha256": "f7a6427790bf7d7735fde980bc0f088306d6e325175a6d4985ba9d1b1605394a",
+          "location": "inheritance-sources.json"
+        }
+      ]
+    },
+    {
+      "id": "gpu-to-tabm-acquire",
+      "state": "reviewed",
+      "parent": "d6f31c3b1c55422899cac90b752a5fbc",
+      "node": "1ce3350952494822800f4b5d70dd0a35",
+      "kind": "acquisition",
+      "summary": "作者記錄從原授權取得開發重播包。後稿封存中有九件內容與發行包逐位元一致。未找到此次逐檔傳送回執。",
+      "evidence": [
+        {
+          "revision": "d6f31c3b1c55422899cac90b752a5fbc",
+          "srp_sha256": "8bbc788e9bad12c38b8e9c8abffa14ccb8d7bda99b437ecbd8621c9f8b7fe6ae",
+          "artifact": "A1",
+          "sha256": "b5d5b50f224365cce2a8b0131dfbd83017c03cf506de15abbcebc1617aac7bf7"
+        },
+        {
+          "revision": "1ce3350952494822800f4b5d70dd0a35",
+          "srp_sha256": "4097006494bb3e2cdad139db5fa894b277edb921d8c1984c982821efc6cf0996",
+          "artifact": "A4",
+          "sha256": "f7a6427790bf7d7735fde980bc0f088306d6e325175a6d4985ba9d1b1605394a",
+          "location": "inheritance-sources.json"
+        },
+        {
+          "revision": "1ce3350952494822800f4b5d70dd0a35",
+          "srp_sha256": "4097006494bb3e2cdad139db5fa894b277edb921d8c1984c982821efc6cf0996",
+          "artifact": "A5",
+          "sha256": "0c7efd48f79451006e0b1293254bf107090c19e7d1dce4ea51b34ed89a81c858",
+          "location": "重播程式"
+        }
+      ]
+    },
+    {
+      "id": "row-models-current-best",
+      "state": "reviewed",
+      "node": "a0ceb8c1bf4a42b198fcb1169da5a099",
+      "summary": "延續九成員融合，在新切分上重新訓練，讓七個樹模型使用逐筆歷史特徵。既有 TabM 成績用作榜分比較。",
+      "evidence": [
+        {
+          "revision": "a0ceb8c1bf4a42b198fcb1169da5a099",
+          "srp_sha256": "f404007e94b8665c312829f98091b9dd39ff7e0398ff722a976ab9adb8555b70",
+          "artifact": "A1",
+          "sha256": "9d4fec68ec55f94a60d60955d8bb4ff03afcd787bfcaf68603e754ad493da6df",
+          "location": "work3/frozen_recipe.json"
+        },
+        {
+          "revision": "a0ceb8c1bf4a42b198fcb1169da5a099",
+          "srp_sha256": "f404007e94b8665c312829f98091b9dd39ff7e0398ff722a976ab9adb8555b70",
+          "artifact": "A2",
+          "sha256": "3de25c79f8292b82335250f29c19b0a3a866af4abcadd2e955e8bd4f7f218bc0",
+          "location": "screen"
+        }
+      ],
+      "label": "逐筆歷史子模型",
+      "action": "重訓九分支並加入歷史特徵",
+      "finding": "近鄰比例單獨使用未見改善",
+      "handoff": "留下 R5F 配方與同列配對結果，並保留近鄰比例的負面結果。"
+    },
+    {
+      "id": "r5-model-design-rebuilt",
+      "state": "reviewed",
+      "node": "a0ceb8c1bf4a42b198fcb1169da5a099",
+      "parent": "0b6f70afc2234e4497d0ea6d83c0eaae",
+      "kind": "change",
+      "summary": "承接 R5 九成員配置及依折融合方法，沿用模型的設計，在新切分重訓並重新估計權重。R5F 版本為七個樹成員加入逐筆歷史特徵。0.80191 是官方比較分數，沒有使用該候選的逐筆預測來融合。",
+      "evidence": [
+        {
+          "revision": "0b6f70afc2234e4497d0ea6d83c0eaae",
+          "srp_sha256": "dfc020b83525b30628360f7f4c2ee2fb99b5ec73567a3c2979ede55d6d862877",
+          "artifact": "A1",
+          "sha256": "93ec8e73ffe8ddb213fd2dc28d2d4c828b09e049ad39f444121e9b005d32295a",
+          "location": "work2/frozen_recipe.json"
+        },
+        {
+          "revision": "a0ceb8c1bf4a42b198fcb1169da5a099",
+          "srp_sha256": "f404007e94b8665c312829f98091b9dd39ff7e0398ff722a976ab9adb8555b70",
+          "artifact": "A1",
+          "sha256": "9d4fec68ec55f94a60d60955d8bb4ff03afcd787bfcaf68603e754ad493da6df",
+          "location": "work3/frozen_recipe.json"
+        }
+      ],
+      "caption": "加入逐筆歷史特徵",
+      "visual": {
+        "type": "comparison",
+        "before": "R5 九成員融合",
+        "after": "R5F 在新切分重訓，七個樹成員加上歷史特徵"
+      }
+    },
+    {
+      "id": "gpu-to-nested-method",
+      "state": "reviewed",
+      "node": "0b6f70afc2234e4497d0ea6d83c0eaae",
+      "parent": "d6f31c3b1c55422899cac90b752a5fbc",
+      "kind": "change",
+      "summary": "沿用 GPU 異質模型的資料、神經網路與樹模型程式。兩份封存包的三個程式逐位元一致。後續改用巢狀交叉擬合比較，並加入兩支 LightGBM 形成 R5 九成員規格。",
+      "evidence": [
+        {
+          "revision": "d6f31c3b1c55422899cac90b752a5fbc",
+          "srp_sha256": "8bbc788e9bad12c38b8e9c8abffa14ccb8d7bda99b437ecbd8621c9f8b7fe6ae",
+          "artifact": "A1",
+          "sha256": "b5d5b50f224365cce2a8b0131dfbd83017c03cf506de15abbcebc1617aac7bf7",
+          "location": "src/data.py、src/nn.py、src/train_gbm.py"
+        },
+        {
+          "revision": "0b6f70afc2234e4497d0ea6d83c0eaae",
+          "srp_sha256": "dfc020b83525b30628360f7f4c2ee2fb99b5ec73567a3c2979ede55d6d862877",
+          "artifact": "A1",
+          "sha256": "93ec8e73ffe8ddb213fd2dc28d2d4c828b09e049ad39f444121e9b005d32295a",
+          "location": "src/ 與 work2/frozen_recipe.json"
+        }
+      ],
+      "caption": "擴充九成員並重驗",
+      "visual": {
+        "type": "comparison",
+        "before": "七成員 GPU 融合",
+        "after": "新增兩個 LightGBM 種子，採巢狀評估"
+      }
+    },
+    {
+      "id": "nested-r5",
+      "state": "reviewed",
+      "node": "0b6f70afc2234e4497d0ea6d83c0eaae",
+      "label": "巢狀驗證與 R5",
+      "summary": "擴充兩支 LightGBM，並檢查巢狀評估下的增量是否仍成立。九成員 R5 成為下一輪的結構基準。",
+      "evidence": [
+        {
+          "revision": "0b6f70afc2234e4497d0ea6d83c0eaae",
+          "srp_sha256": "dfc020b83525b30628360f7f4c2ee2fb99b5ec73567a3c2979ede55d6d862877",
+          "artifact": "A1",
+          "sha256": "93ec8e73ffe8ddb213fd2dc28d2d4c828b09e049ad39f444121e9b005d32295a",
+          "location": "src/ 與 work2/frozen_recipe.json"
+        }
+      ],
+      "action": "重測融合增量並擴充九成員",
+      "finding": "嚴格驗證後增量縮小",
+      "handoff": "保存九成員 R5 配置與巢狀驗證結果。"
+    },
+    {
+      "id": "node-display-1ee5178b",
+      "state": "reviewed",
+      "node": "1ee5178bf6fa454eabb4d47d58b46937",
+      "summary": "比較 APR 與 90 天逾期窗口。開發集 APR 特徵 +0.00173。",
+      "evidence": [
+        {
+          "revision": "1ee5178bf6fa454eabb4d47d58b46937",
+          "srp_sha256": "6d0eef4b4fa1bf167ad9ffe81cbb697ece1709a15388ee69a6311c0c8dd2a035"
+        }
+      ],
+      "label": "期數與利率特徵",
+      "action": "比較 APR 與 90 天逾期窗口",
+      "finding": "開發集 APR 特徵 +0.00173"
+    },
+    {
+      "id": "node-display-83a914a0",
+      "state": "reviewed",
+      "node": "83a914a0127a45eb9c7bc6f44617c200",
+      "summary": "查核到期暴露與缺失付款。合成試驗顯示結清樣本低估。",
+      "evidence": [
+        {
+          "revision": "83a914a0127a45eb9c7bc6f44617c200",
+          "srp_sha256": "b33865970a41d1a4e98907098d5d244a37f2d7ffdabefabdef49532ae5718fde"
+        }
+      ],
+      "label": "逾期比例分母",
+      "action": "查核到期暴露與缺失付款",
+      "finding": "合成試驗顯示結清樣本低估"
+    },
+    {
+      "id": "node-display-cfb21e70",
+      "state": "reviewed",
+      "node": "cfb21e70392c4df8bd8f8d2909c986f4",
+      "summary": "比較不同模型的等權融合。Holdout 增加 0.00203。",
+      "evidence": [
+        {
+          "revision": "cfb21e70392c4df8bd8f8d2909c986f4",
+          "srp_sha256": "30364226bdab0bdac8fd9cf84fb29119abbfc4b45676feb632d12543c0762c1e"
+        }
+      ],
+      "label": "九分支等權融合",
+      "action": "比較不同模型的等權融合",
+      "finding": "Holdout 增加 0.00203"
+    },
+    {
+      "id": "node-display-c3a53f12",
+      "state": "reviewed",
+      "node": "c3a53f12d8394ea78eb5c3afeed5f520",
+      "summary": "在前輪九分支中加入 XGBoost。開發與保留組皆有增量。",
+      "evidence": [
+        {
+          "revision": "c3a53f12d8394ea78eb5c3afeed5f520",
+          "srp_sha256": "2f2a50f5e2f6b8bac7ed81f66e0b681ea6d9034a8bd0f080f002355721c129c8"
+        }
+      ],
+      "label": "XGBoost 配方擴充",
+      "action": "在前輪九分支中加入 XGBoost",
+      "finding": "開發與保留組皆有增量"
+    },
+    {
+      "id": "node-display-b8d4deb3",
+      "state": "reviewed",
+      "node": "b8d4deb35be3497cbb4c90cb92e8e3f2",
+      "summary": "比較順序特徵與單純計數。保留組方向仍不確定。",
+      "evidence": [
+        {
+          "revision": "b8d4deb35be3497cbb4c90cb92e8e3f2",
+          "srp_sha256": "162ab2ac4acdb77ecb1c32d3e2e866f752ef1573887d94eedf22fc64a3c9dfc9"
+        }
+      ],
+      "label": "逾期順序與次數",
+      "action": "比較順序特徵與單純計數",
+      "finding": "保留組方向仍不確定"
+    },
+    {
+      "id": "node-display-27b3ddcc",
+      "state": "reviewed",
+      "node": "27b3ddcc9254466b84128a696b28712a",
+      "summary": "拆解外部評分的缺失與差異。開發篩選增量集中在部分族群。",
+      "evidence": [
+        {
+          "revision": "27b3ddcc9254466b84128a696b28712a",
+          "srp_sha256": "01a2af0b1f7f58c51b56bddef63b5462502b8caef4469accd2208720166d167b"
+        }
+      ],
+      "label": "信用缺值與落差",
+      "action": "拆解外部評分的缺失與差異",
+      "finding": "完整評分組占約四分之三增量"
+    },
+    {
+      "id": "note-R5F",
+      "state": "reviewed",
+      "node": "546ddf2e1a97478888bd2e3e9c817c12",
+      "label": "R5F′ 保守化融合",
+      "action": "用前推驗證篩選新特徵",
+      "finding": "輔助預測與決策樹期數較穩定",
+      "summary": "以較早樣本訓練，檢查新特徵在較晚樣本上是否仍有幫助。作者報告輔助預測與期數特徵可轉移，DART 未帶來改善。",
+      "handoff": "九成員融合配方與前推驗證的配對預測。",
+      "evidence": [
+        {
+          "revision": "546ddf2e1a97478888bd2e3e9c817c12",
+          "srp_sha256": "23e0d70b507a73dddecf5bd82d73a7762068d2001bb1caffbe36ca3cb3bad08f",
+          "artifact": "A2",
+          "sha256": "033d569a8c31b936abf6ed42405699b39bda7b00db3d0c09335751e8e78a811f",
+          "location": "frozen_recipe · kaggle_candidate"
+        }
+      ]
+    },
+    {
+      "id": "extend-R5F",
+      "state": "reviewed",
+      "node": "546ddf2e1a97478888bd2e3e9c817c12",
+      "parent": "a0ceb8c1bf4a42b198fcb1169da5a099",
+      "kind": "change",
+      "caption": "沿用九個分支，加入前推驗證",
+      "summary": "作者沿用前版九成員基線。兩份結果中的分支順序與權重一致，後稿新增 w3 來源前綴。可核對方法延續，未確認模型檔的傳送。",
+      "visual": {
+        "type": "comparison",
+        "before": "逐筆子模型與近鄰特徵",
+        "after": "比較期數、外部評分預測與殘差擬合"
+      },
+      "evidence": [
+        {
+          "revision": "a0ceb8c1bf4a42b198fcb1169da5a099",
+          "srp_sha256": "f404007e94b8665c312829f98091b9dd39ff7e0398ff722a976ab9adb8555b70",
+          "artifact": "A2",
+          "sha256": "3de25c79f8292b82335250f29c19b0a3a866af4abcadd2e955e8bd4f7f218bc0",
+          "location": "kaggle_candidate"
+        },
+        {
+          "revision": "546ddf2e1a97478888bd2e3e9c817c12",
+          "srp_sha256": "23e0d70b507a73dddecf5bd82d73a7762068d2001bb1caffbe36ca3cb3bad08f",
+          "artifact": "A2",
+          "sha256": "033d569a8c31b936abf6ed42405699b39bda7b00db3d0c09335751e8e78a811f",
+          "location": "previous_round · frozen_recipe/R5F"
+        }
+      ]
+    },
+    {
+      "id": "note-R5F4",
+      "state": "reviewed",
+      "node": "2b8d958456eb4c0588b5ee30ffb8ec6b",
+      "label": "R5G 十模型融合",
+      "action": "擴充歷史特徵，加入 TabM",
+      "finding": "組合改善，樣本加權未納入",
+      "summary": "延續前推驗證，擴充逐筆歷史特徵與輔助預測，再加入 TabM 和全量重訓。四項合併後提升，對抗驗證樣本加權被排除。",
+      "handoff": "十成員配方、重播程式與四種配對預測。",
+      "evidence": [
+        {
+          "revision": "2b8d958456eb4c0588b5ee30ffb8ec6b",
+          "srp_sha256": "166081fda960842e0d6669468186da9dcac879293a028475e4b62491c990b469",
+          "artifact": "A2",
+          "sha256": "4c8bcd85891844eb60c861096a456b2bcbb1381eca81f94528860e34e26718dd",
+          "location": "frozen_recipe · kaggle_candidate"
+        }
+      ]
+    },
+    {
+      "id": "extend-R5F4",
+      "state": "reviewed",
+      "node": "2b8d958456eb4c0588b5ee30ffb8ec6b",
+      "parent": "546ddf2e1a97478888bd2e3e9c817c12",
+      "kind": "change",
+      "caption": "從九成員基線擴充到十成員",
+      "summary": "後稿的 R5F4 基線與前稿候選的九個成員名稱、順序及權重逐一相符。作者報告重現第 1 折預測。這支持方法承接，不代表直接下載前版模型。",
+      "visual": {
+        "type": "comparison",
+        "before": "九成員排名融合及時間偏移驗證",
+        "after": "增加 TabM，擴充特徵並納入全量重訓"
+      },
+      "evidence": [
+        {
+          "revision": "546ddf2e1a97478888bd2e3e9c817c12",
+          "srp_sha256": "23e0d70b507a73dddecf5bd82d73a7762068d2001bb1caffbe36ca3cb3bad08f",
+          "artifact": "A2",
+          "sha256": "033d569a8c31b936abf6ed42405699b39bda7b00db3d0c09335751e8e78a811f",
+          "location": "kaggle_candidate"
+        },
+        {
+          "revision": "2b8d958456eb4c0588b5ee30ffb8ec6b",
+          "srp_sha256": "166081fda960842e0d6669468186da9dcac879293a028475e4b62491c990b469",
+          "artifact": "A2",
+          "sha256": "4c8bcd85891844eb60c861096a456b2bcbb1381eca81f94528860e34e26718dd",
+          "location": "previous_round · frozen_recipe/R5F4"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "scope": "delivery integrity only; no research or integration executed",
+  "all_passed": false,
+  "checks": [
+    {
+      "check": "json_parse",
+      "passed": true,
+      "detail": 10
+    },
+    {
+      "check": "pinned_source_bytes_and_sha256",
+      "passed": true,
+      "detail": {
+        "files": 205,
+        "bytes": 1479762,
+        "errors": []
+      }
+    },
+    {
+      "check": "source_reference_locations",
+      "passed": true,
+      "detail": {
+        "count": 34,
+        "errors": []
+      }
+    },
+    {
+      "check": "markdown_local_links",
+      "passed": false,
+      "detail": [
+        {
+          "file": "STATUS.md",
+          "target": "../evidence/2026-11-14/workspace-verification.json"
+        }
+      ]
+    },
+    {
+      "check": "independent_git_root",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "no_git_remote",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "private_and_large_paths_ignored",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "check": "templates_trackable",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "check": "no_research_dependencies_installed_in_new_venv",
+      "passed": true,
+      "detail": {
+        "rdagent": null,
+        "pyqlib": null,
+        "numpy": null,
+        "pandas": null
+      }
+    },
+    {
+      "check": "no_private_or_large_staged_payloads",
+      "passed": true,
+      "detail": {
+        "tracked_or_staged_files": 0,
+        "errors": []
+      }
+    },
+    {
+      "check": "source_pins_not_launch_authorization",
+      "passed": true,
+      "detail": null
+    }
+  ]
+}

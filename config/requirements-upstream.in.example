@@ -1,0 +1,8 @@
+# NOT INSTALLED. Proposed direct requirements only; not a resolved lockfile.
+# Use a separate Linux Python 3.10 environment after approval and dependency resolution.
+# Host and Qlib worker environments are separate in RD-Agent's default Docker path.
+# rdagent @ git+https://github.com/microsoft/RD-Agent.git@484776c211e4fbbeef03e0ec00d6bbee7362a4f4
+# Native Qlib worker source (matches RD-Agent Dockerfile/Conda preparation):
+# pyqlib @ git+https://github.com/microsoft/qlib.git@2fb9380b342556ddb50a4b24e4fe8655d548b2b8
+# Qlib v0.9.8 / 54355232463878d2eebb91fe0ee5fa7fa1f5976c is inspected for comparison,
+# not silently substituted for RD-Agent's worker dependency.

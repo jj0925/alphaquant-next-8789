@@ -1,0 +1,281 @@
+{
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "overview": {
+      "type": "object",
+      "description": "R1 Output Schema v1（另附）"
+    },
+    "contribution": {
+      "type": "object",
+      "properties": {
+        "primary": {
+          "enum": [
+            "探索與發現",
+            "方法與構想",
+            "實驗與比較",
+            "驗證與重現",
+            "解釋與分析",
+            "研究缺口",
+            "知識整合",
+            "資料與工具",
+            "決策與應用"
+          ]
+        },
+        "secondary": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "探索與發現",
+              "方法與構想",
+              "實驗與比較",
+              "驗證與重現",
+              "解釋與分析",
+              "研究缺口",
+              "知識整合",
+              "資料與工具",
+              "決策與應用"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 3
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 450
+        }
+      },
+      "required": [
+        "primary",
+        "secondary",
+        "summary"
+      ],
+      "additionalProperties": false
+    },
+    "arm": {
+      "type": "object",
+      "properties": {
+        "abstract": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1400
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "background": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1400
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "hypothesis_value": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1400
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "methods": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1400
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1400
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "discussion_limits": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1400
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "conclusion": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1400
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1400
+          },
+          "minItems": 1,
+          "maxItems": 6
+        }
+      },
+      "required": [
+        "abstract",
+        "background",
+        "hypothesis_value",
+        "methods",
+        "results",
+        "discussion_limits",
+        "conclusion",
+        "references"
+      ],
+      "additionalProperties": false
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^R[1-9][0-9]*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 140
+          },
+          "event": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "event",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 16
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^C[1-9][0-9]*$"
+          },
+          "kind": {
+            "enum": [
+              "observation",
+              "inference",
+              "hypothesis"
+            ]
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^R[1-9][0-9]*$"
+            },
+            "minItems": 0,
+            "maxItems": 16
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ref": {
+                  "type": "string",
+                  "pattern": "^R[1-9][0-9]*$"
+                },
+                "row": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "column": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "ref",
+                "row",
+                "column",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 16
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "statement",
+          "refs",
+          "cells"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 16
+    },
+    "artifact_manifest": {
+      "type": "array",
+      "maxItems": 0
+    }
+  },
+  "required": [
+    "title",
+    "overview",
+    "contribution",
+    "arm",
+    "references",
+    "claims",
+    "artifact_manifest"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

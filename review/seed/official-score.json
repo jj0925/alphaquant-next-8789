@@ -1,0 +1,15 @@
+{
+  "status": "scored",
+  "version": "home-aloan-mother-v1",
+  "submission_id": "59097625",
+  "submitted_at": "2026-11-29T10:13:45.860Z",
+  "value": 0.79647,
+  "public_value": 0.79934,
+  "score_scope": "official_late_submission_private",
+  "note": "晚交 Private ROC-AUC · #59097625",
+  "prediction_file": "submission.csv",
+  "prediction_sha256": "c488741a5d7c84c6d9764f276e69e70a16c97b704d89662484e69becf7562d58",
+  "frozen_sha256": "5b51b5418d3fbb2ddba9e64017ddc8978af4a4e94834d9c484e748f48ab262d8",
+  "rows": 48744,
+  "method": "Each of four frozen model families averages five native fold predictions, then raw probabilities are averaged with equal weights."
+}

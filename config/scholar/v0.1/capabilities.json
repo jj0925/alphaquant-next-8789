@@ -1,0 +1,24 @@
+{
+  "version": "scholar-capabilities.v0.1",
+  "r2_tools": ["brief", "map", "gaps", "table", "field", "query"],
+  "parameter_contract": "r3/v1/tools.json",
+  "result_contract": "r2-tool-envelope.v1",
+  "scope": "r21-v1:exploration:read",
+  "planned": [
+    {"capability": "knowledge.read", "owner": "M"},
+    {"capability": "execution.run", "owner": "S4"},
+    {"capability": "workspace.files", "owner": "S2"},
+    {"capability": "submission.remote", "owner": "O"}
+  ],
+  "errors": {
+    "not_found": {"retry": "never", "meaning": "研究物不存在，或不屬於目前身分"},
+    "permission_denied": {"retry": "never", "meaning": "資料／工具授權邊界"},
+    "session_not_active": {"retry": "never", "meaning": "此程序無可用的執行 Session"},
+    "invalid_request": {"retry": "after_correction", "meaning": "請核對工具參數與可見資源目錄"},
+    "query_timeout": {"retry": "after_correction", "meaning": "縮小查詢範圍後再嘗試"},
+    "query_rejected": {"retry": "after_correction", "meaning": "R2 未能執行要求"},
+    "unknown_or_unavailable_table": {"retry": "after_correction", "meaning": "請查閱資源目錄"},
+    "unknown_column": {"retry": "after_correction", "meaning": "請查閱表的欄位定義"},
+    "invalid_tool_request": {"retry": "after_correction", "meaning": "請核對該工具的參數"}
+  }
+}

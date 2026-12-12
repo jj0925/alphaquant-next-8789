@@ -1,0 +1,240 @@
+[
+  {
+    "id": "S01",
+    "path": "rdagent/app/cli.py",
+    "local_folder": "RD-Agent",
+    "line": 83,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/app/cli.py#L83"
+  },
+  {
+    "id": "S02",
+    "path": "rdagent/components/workflow/rd_loop.py",
+    "local_folder": "RD-Agent",
+    "line": 31,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/workflow/rd_loop.py#L31"
+  },
+  {
+    "id": "S03",
+    "path": "rdagent/utils/workflow/loop.py",
+    "local_folder": "RD-Agent",
+    "line": 86,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/utils/workflow/loop.py#L86"
+  },
+  {
+    "id": "S04",
+    "path": "rdagent/core/proposal.py",
+    "local_folder": "RD-Agent",
+    "line": 141,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/core/proposal.py#L141"
+  },
+  {
+    "id": "S05",
+    "path": "rdagent/scenarios/qlib/proposal/quant_proposal.py",
+    "local_folder": "RD-Agent",
+    "line": 46,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/proposal/quant_proposal.py#L46"
+  },
+  {
+    "id": "S06",
+    "path": "rdagent/components/coder/factor_coder/factor.py",
+    "local_folder": "RD-Agent",
+    "line": 77,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/factor_coder/factor.py#L77"
+  },
+  {
+    "id": "S07",
+    "path": "rdagent/app/qlib_rd_loop/conf.py",
+    "local_folder": "RD-Agent",
+    "line": 52,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/app/qlib_rd_loop/conf.py#L52"
+  },
+  {
+    "id": "S08",
+    "path": "rdagent/components/coder/CoSTEER/__init__.py",
+    "local_folder": "RD-Agent",
+    "line": 20,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/CoSTEER/__init__.py#L20"
+  },
+  {
+    "id": "S09",
+    "path": "rdagent/components/coder/CoSTEER/config.py",
+    "local_folder": "RD-Agent",
+    "line": 6,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/CoSTEER/config.py#L6"
+  },
+  {
+    "id": "S10",
+    "path": "rdagent/scenarios/qlib/developer/feedback.py",
+    "local_folder": "RD-Agent",
+    "line": 54,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/developer/feedback.py#L54"
+  },
+  {
+    "id": "S11",
+    "path": "rdagent/core/knowledge_base.py",
+    "local_folder": "RD-Agent",
+    "line": 10,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/core/knowledge_base.py#L10"
+  },
+  {
+    "id": "S12",
+    "path": "rdagent/components/coder/CoSTEER/knowledge_management.py",
+    "local_folder": "RD-Agent",
+    "line": 356,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/CoSTEER/knowledge_management.py#L356"
+  },
+  {
+    "id": "S13",
+    "path": "rdagent/scenarios/data_science/proposal/exp_gen/trace_scheduler.py",
+    "local_folder": "RD-Agent",
+    "line": 18,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/data_science/proposal/exp_gen/trace_scheduler.py#L18"
+  },
+  {
+    "id": "S14",
+    "path": "rdagent/scenarios/qlib/experiment/workspace.py",
+    "local_folder": "RD-Agent",
+    "line": 13,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/experiment/workspace.py#L13"
+  },
+  {
+    "id": "S15",
+    "path": "rdagent/scenarios/qlib/docker/Dockerfile",
+    "local_folder": "RD-Agent",
+    "line": 1,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/docker/Dockerfile#L1"
+  },
+  {
+    "id": "S16",
+    "path": "rdagent/utils/env.py",
+    "local_folder": "RD-Agent",
+    "line": 1544,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/utils/env.py#L1544"
+  },
+  {
+    "id": "S17",
+    "path": "rdagent/scenarios/qlib/experiment/factor_template/conf_baseline.yaml",
+    "local_folder": "RD-Agent",
+    "line": 1,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/experiment/factor_template/conf_baseline.yaml#L1"
+  },
+  {
+    "id": "S18",
+    "path": "rdagent/scenarios/qlib/developer/factor_runner.py",
+    "local_folder": "RD-Agent",
+    "line": 25,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/developer/factor_runner.py#L25"
+  },
+  {
+    "id": "S19",
+    "path": "rdagent/scenarios/qlib/experiment/utils.py",
+    "local_folder": "RD-Agent",
+    "line": 13,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/experiment/utils.py#L13"
+  },
+  {
+    "id": "S20",
+    "path": "rdagent/utils/qlib.py",
+    "local_folder": "RD-Agent",
+    "line": 4,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/utils/qlib.py#L4"
+  },
+  {
+    "id": "S21",
+    "path": "rdagent/oai/llm_utils.py",
+    "local_folder": "RD-Agent",
+    "line": 35,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/oai/llm_utils.py#L35"
+  },
+  {
+    "id": "S22",
+    "path": "rdagent/scenarios/qlib/developer/utils.py",
+    "local_folder": "RD-Agent",
+    "line": 29,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/developer/utils.py#L29"
+  },
+  {
+    "id": "S23",
+    "path": "qlib/cli/run.py",
+    "local_folder": "qlib-runtime",
+    "line": 152,
+    "url": "https://github.com/microsoft/qlib/blob/2fb9380b342556ddb50a4b24e4fe8655d548b2b8/qlib/cli/run.py#L152"
+  },
+  {
+    "id": "S24",
+    "path": "qlib/model/trainer.py",
+    "local_folder": "qlib-runtime",
+    "line": 42,
+    "url": "https://github.com/microsoft/qlib/blob/2fb9380b342556ddb50a4b24e4fe8655d548b2b8/qlib/model/trainer.py#L42"
+  },
+  {
+    "id": "S25",
+    "path": "rdagent/scenarios/qlib/experiment/factor_template/read_exp_res.py",
+    "local_folder": "RD-Agent",
+    "line": 18,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/experiment/factor_template/read_exp_res.py#L18"
+  },
+  {
+    "id": "S26",
+    "path": "rdagent/scenarios/qlib/experiment/factor_data_template/generate.py",
+    "local_folder": "RD-Agent",
+    "line": 1,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/experiment/factor_data_template/generate.py#L1"
+  },
+  {
+    "id": "S27",
+    "path": "examples/benchmarks/LightGBM/workflow_config_lightgbm_Alpha158.yaml",
+    "local_folder": "qlib",
+    "line": 1,
+    "url": "https://github.com/microsoft/qlib/blob/54355232463878d2eebb91fe0ee5fa7fa1f5976c/examples/benchmarks/LightGBM/workflow_config_lightgbm_Alpha158.yaml#L1"
+  },
+  {
+    "id": "S28",
+    "path": "rdagent/oai/backend/base.py",
+    "local_folder": "RD-Agent",
+    "line": 353,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/oai/backend/base.py#L353"
+  },
+  {
+    "id": "S29",
+    "path": "requirements.txt",
+    "local_folder": "RD-Agent",
+    "line": 1,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/requirements.txt#L1"
+  },
+  {
+    "id": "S30",
+    "path": "rdagent/core/serialization.py",
+    "local_folder": "RD-Agent",
+    "line": 70,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/core/serialization.py#L70"
+  },
+  {
+    "id": "S31",
+    "path": "docs/installation_and_configuration.rst",
+    "local_folder": "RD-Agent",
+    "line": 2,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/docs/installation_and_configuration.rst#L2"
+  },
+  {
+    "id": "S32",
+    "path": "pyproject.toml",
+    "local_folder": "RD-Agent",
+    "line": 32,
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/pyproject.toml#L32"
+  },
+  {
+    "id": "S33",
+    "path": "pyproject.toml",
+    "local_folder": "qlib",
+    "line": 23,
+    "url": "https://github.com/microsoft/qlib/blob/54355232463878d2eebb91fe0ee5fa7fa1f5976c/pyproject.toml#L23"
+  },
+  {
+    "id": "S34",
+    "path": "docs/start/installation.rst",
+    "local_folder": "qlib",
+    "line": 34,
+    "url": "https://github.com/microsoft/qlib/blob/54355232463878d2eebb91fe0ee5fa7fa1f5976c/docs/start/installation.rst#L34"
+  }
+]

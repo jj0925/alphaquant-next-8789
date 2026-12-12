@@ -1,0 +1,18 @@
+[
+  {
+    "repo": "microsoft/RD-Agent",
+    "branch": "main",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "commit_date": "2026-09-23T11:05:10Z",
+    "latest_release": "v1.0.0",
+    "release_date": "2026-09-23T11:05:33Z"
+  },
+  {
+    "repo": "microsoft/qlib",
+    "branch": "main",
+    "commit": "54355232463878d2eebb91fe0ee5fa7fa1f5976c",
+    "commit_date": "2026-10-08T10:15:27Z",
+    "latest_release": "v0.9.8",
+    "release_date": "2026-10-08T10:58:43Z"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "type":"object","additionalProperties":false,
+  "required":["action","tool","args"],
+  "properties":{
+    "action":{"type":"string","enum":["tool"]},
+    "tool":{"type":"string","enum":["field"]},
+    "args":{"type":"object","additionalProperties":false,
+      "required":["table","column"],"properties":{"table":{"type":"string"},"column":{"type":"string"}}
+    }
+  }
+}

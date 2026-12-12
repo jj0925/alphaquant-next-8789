@@ -1,0 +1,69 @@
+{
+  "idempotency_key": "your-stable-edition-key",
+  "srp": {
+    "format": "srp.external.v1",
+    "title": "用自己的真實研究題目",
+    "area": "研究領域",
+    "tags": [
+      "實際成果標籤"
+    ],
+    "overview": {
+      "contribution": "寫出真正增加的知識及適用範圍。",
+      "findings": [
+        "實際觀察及其意義。"
+      ]
+    },
+    "arm": {
+      "abstract": "問題與觀察",
+      "background": "研究背景",
+      "hypothesis_value": "為什麼值得查證",
+      "methods": "實做與公平對照",
+      "results": "實際結果",
+      "discussion_limits": "限制與未驗部分",
+      "conclusion": "能支持的結論",
+      "references": "引用 R1"
+    },
+    "solutions": [
+      {
+        "solution_id": "選用人類方案的 ID",
+        "solution_revision": 1
+      }
+    ],
+    "changes": [],
+    "references": [
+      {
+        "id": "R1",
+        "title": "實際使用的版本化來源",
+        "source": "方案或資源版本與定位"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "title": "可查的證據",
+        "detail": "實際取得的材料和適用範圍",
+        "references": [
+          "R1"
+        ],
+        "artifacts": []
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "statement": "寫一項可核驗的主張",
+        "scope": "可成立的條件",
+        "limits": "仍不確定的部分",
+        "artifacts": [],
+        "evidence": [
+          "E1"
+        ]
+      }
+    ],
+    "artifacts": [],
+    "sharing": {
+      "research": false,
+      "artifacts": []
+    }
+  }
+}

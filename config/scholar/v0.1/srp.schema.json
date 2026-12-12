@@ -1,0 +1,548 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "content": {
+      "type": "object",
+      "properties": {
+        "overview": {
+          "type": "object",
+          "description": "Validated separately against the existing R1 Output Schema."
+        },
+        "overview_session_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        "manuscript": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "enum": [
+                    "inline"
+                  ]
+                },
+                "background": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "methods": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "discussion": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "limitations": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "conclusion": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "mode",
+                "background",
+                "methods",
+                "evidence",
+                "discussion",
+                "limitations",
+                "conclusion"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "enum": [
+                    "artifact_ref"
+                  ]
+                },
+                "artifact_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,95}$"
+                },
+                "format": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "mode",
+                "artifact_id",
+                "format"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "artifact_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,95}$"
+              },
+              "kind": {
+                "enum": [
+                  "document",
+                  "code",
+                  "notebook",
+                  "model",
+                  "dataset",
+                  "figure",
+                  "log",
+                  "result",
+                  "other"
+                ]
+              },
+              "purpose": {
+                "type": "string",
+                "minLength": 1
+              },
+              "locator": {
+                "type": "string",
+                "pattern": "^artifact:[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "research_relation": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "artifact_id",
+              "kind",
+              "purpose",
+              "locator",
+              "sha256",
+              "research_relation"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "claim": {
+                "type": "string",
+                "minLength": 1
+              },
+              "relation": {
+                "enum": [
+                  "supports",
+                  "contradicts",
+                  "context"
+                ]
+              },
+              "location": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "r2_response"
+                        ]
+                      },
+                      "session_id": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{32}$"
+                      },
+                      "event": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "source": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "session_id",
+                      "event",
+                      "source"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "artifact"
+                        ]
+                      },
+                      "artifact_id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,95}$"
+                      },
+                      "selector": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "artifact_id",
+                      "selector"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "external_source"
+                        ]
+                      },
+                      "source": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "selector": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "source",
+                      "selector"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": [
+              "claim",
+              "relation",
+              "location"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "execution": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "not_run",
+                "author_reported_success",
+                "author_reported_failure",
+                "unknown"
+              ]
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "note"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "overview",
+        "overview_session_id",
+        "manuscript",
+        "artifacts",
+        "evidence",
+        "execution"
+      ],
+      "additionalProperties": false
+    },
+    "platform": {
+      "type": "object",
+      "properties": {
+        "scholar_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        "research_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        "session_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "submission_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "supersedes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "submitted_at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state": {
+          "enum": [
+            "submitted"
+          ]
+        },
+        "review": {
+          "type": "object",
+          "properties": {
+            "review_status": {
+              "enum": [
+                "pending_review"
+              ]
+            },
+            "review_ref": {
+              "type": "null"
+            },
+            "publication_status": {
+              "enum": [
+                "private"
+              ]
+            }
+          },
+          "required": [
+            "review_status",
+            "review_ref",
+            "publication_status"
+          ],
+          "additionalProperties": false
+        },
+        "session_versions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "session_id": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{32}$"
+              },
+              "snapshot": {
+                "type": "string",
+                "minLength": 1
+              },
+              "split_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "resources": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            "required": [
+              "session_id",
+              "snapshot",
+              "split_sha256",
+              "resources"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "contracts": {
+          "type": "object",
+          "properties": {
+            "overview": {
+              "enum": [
+                "r1-output.v1"
+              ]
+            },
+            "overview_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "srp_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "overview",
+            "overview_sha256",
+            "srp_sha256"
+          ],
+          "additionalProperties": false
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "author_artifact_digests": {
+              "enum": [
+                "unverified"
+              ]
+            },
+            "execution": {
+              "enum": [
+                "not_independently_verified"
+              ]
+            },
+            "r2_refs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "session_id": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{32}$"
+                  },
+                  "event": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "source": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "status": {
+                    "enum": [
+                      "journal_record_matched"
+                    ]
+                  }
+                },
+                "required": [
+                  "session_id",
+                  "event",
+                  "source",
+                  "status"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "author_artifact_digests",
+            "execution",
+            "r2_refs"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "scholar_id",
+        "research_id",
+        "session_ids",
+        "submission_id",
+        "revision",
+        "supersedes",
+        "submitted_at",
+        "state",
+        "review",
+        "session_versions",
+        "contracts",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "draft": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "enum": [
+            "srp.v0.1"
+          ]
+        },
+        "state": {
+          "enum": [
+            "draft"
+          ]
+        },
+        "content": {
+          "$ref": "#/$defs/content"
+        }
+      },
+      "required": [
+        "version",
+        "state",
+        "content"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "version": {
+      "enum": [
+        "srp.v0.1"
+      ]
+    },
+    "content": {
+      "$ref": "#/$defs/content"
+    },
+    "platform": {
+      "$ref": "#/$defs/platform"
+    },
+    "payload_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "version",
+    "content",
+    "platform",
+    "payload_sha256"
+  ],
+  "additionalProperties": false
+}

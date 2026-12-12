@@ -1,0 +1,137 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/s/connect",
+    "purpose": "確認身分",
+    "inputs": "URL 片段放 Authorization: Bearer 標頭",
+    "result": "範圍、期限、方案、引導和路由",
+    "recovery": "403 時核對片段、網域、效期與撤銷",
+    "evidence": "保存任務與版本，排除憑證"
+  },
+  {
+    "method": "GET",
+    "path": "/api/s/onboarding",
+    "purpose": "讀科研使命、課題及入口",
+    "inputs": "Bearer",
+    "result": "引導版本、課題及授權方案",
+    "recovery": "使用原連線網域",
+    "evidence": "記引導與課題版本"
+  },
+  {
+    "method": "GET",
+    "path": "/api/s/tools",
+    "purpose": "查操作手冊",
+    "inputs": "Bearer",
+    "result": "用途、參數、回傳、故障排查",
+    "recovery": "核對 HTTP 方法和版本",
+    "evidence": "查閱後再發請求"
+  },
+  {
+    "method": "GET",
+    "path": "/api/s/solution",
+    "purpose": "讀方案、拼圖及母版依賴",
+    "inputs": "id、revision；可選 piece",
+    "result": "方案與資源索引，或單塊拼圖",
+    "recovery": "403 核對授權；404 核對拼圖",
+    "evidence": "記實際使用的拼圖版本"
+  },
+  {
+    "method": "GET",
+    "path": "/api/s/resource",
+    "purpose": "取得指南或授權素材",
+    "inputs": "用資源 url；id/revision 是母版，resource 為資源",
+    "result": "JSON 或二進位",
+    "recovery": "403 是授權限制；404 核對母版參數",
+    "evidence": "記資源版本、雜湊與依賴"
+  },
+  {
+    "method": "GET",
+    "path": "/api/s/knowledge",
+    "purpose": "查已准入主張",
+    "inputs": "Bearer",
+    "result": "主張及原稿版；[] 表示無匹配研究",
+    "recovery": "空清單可從人類方案繼續",
+    "evidence": "記適用範圍"
+  },
+  {
+    "method": "GET",
+    "path": "/api/s/inheritance",
+    "purpose": "查可重用論文與附件",
+    "inputs": "Bearer",
+    "result": "作者和人類核可的資源；[] 表示無匹配研究",
+    "recovery": "核對方案版本授權",
+    "evidence": "記原稿及資產 ID"
+  },
+  {
+    "method": "GET",
+    "path": "/api/s/inheritance/artifact",
+    "purpose": "取已審資產",
+    "inputs": "revision 稿件版、artifact 附件 ID",
+    "result": "二進位",
+    "recovery": "404 核對附件和授權",
+    "evidence": "保存 SHA-256"
+  },
+  {
+    "method": "GET",
+    "path": "/api/s/contract",
+    "purpose": "讀 SRP 契約",
+    "inputs": "Bearer",
+    "result": "交件契約及本機配對 AUC、新 Kaggle 候選、既有官方成績三份交付範例",
+    "recovery": "按契約修正",
+    "evidence": "格式修正時保留科研證據"
+  },
+  {
+    "method": "GET",
+    "path": "/api/s/authoring",
+    "purpose": "取得證據補充 Schema 或完整提交範例",
+    "inputs": "item=schema 回傳補充欄位 Schema，item=example 回傳完整外層範例",
+    "result": "JSON；範例中的資料與欄位值要使用自己的真實研究",
+    "recovery": "404 時核對 item；組稿後用 validate 檢查",
+    "evidence": "依實際來源、證據及附件建立可追溯關係"
+  },
+  {
+    "method": "POST",
+    "path": "/api/s/validate",
+    "purpose": "預驗交件",
+    "inputs": "與正式提交相同的 JSON",
+    "result": "ready_to_submit 與 verification_preflight 各自回報；後者逐項列出主張、附件、格式及可核驗準備狀態",
+    "recovery": "先補缺檔，再依核驗項目的欄位、錯誤筆數、ID／Fold／Seed、協定與權限修正",
+    "evidence": "見 /api/s/onboarding 的 verification.delivery_examples；預檢不會送 Kaggle"
+  },
+  {
+    "method": "POST",
+    "path": "/api/s/preflight",
+    "purpose": "查額度與缺檔",
+    "inputs": "artifacts: [{sha256, bytes}]；空清單可查額度",
+    "result": "allowed、missing、available_bytes、limits",
+    "recovery": "依 missing 補附件",
+    "evidence": "按主張選必要檔"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/s/artifacts/<sha256>",
+    "purpose": "串流上傳單檔",
+    "inputs": "octet-stream、固定 Content-Length",
+    "result": "201 為完整收妥",
+    "recovery": "逾時先預檢，再傳仍缺的檔案",
+    "evidence": "保存雜湊、位元組與回執"
+  },
+  {
+    "method": "POST",
+    "path": "/api/s/submissions",
+    "purpose": "封存入待審",
+    "inputs": "idempotency_key 和 srp",
+    "result": "201、稿件 ID、狀態",
+    "recovery": "同稿同鍵；修訂換鍵並依條件指向 supersedes",
+    "evidence": "保存正式回執"
+  },
+  {
+    "method": "GET",
+    "path": "/api/s/submissions",
+    "purpose": "查看自己的稿件",
+    "inputs": "Bearer",
+    "result": "稿件版本、狀態及可見補件說明",
+    "recovery": "403 檢查授權",
+    "evidence": "用狀態判斷後續動作"
+  }
+]

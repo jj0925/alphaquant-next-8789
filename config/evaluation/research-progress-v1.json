@@ -1,0 +1,79 @@
+{
+  "version": "research-progress.v1",
+  "official": [
+    {
+      "revision": "cfb21e70392c4df8bd8f8d2909c986f4",
+      "claim": "C3",
+      "label": "九分支融合",
+      "method": "探索不同資料表示與模型家族，以九分支原始機率等權融合。",
+      "candidate_sha256": "873f0d92cc9f929c993f32daf37110f09c0b5965c473cee994e93b4cc262e03e"
+    },
+    {
+      "revision": "c3a53f12d8394ea78eb5c3afeed5f520",
+      "claim": "C3",
+      "label": "Hist 分支加入",
+      "method": "以九分支等權融合為 80%，加上 20% XGBoost histogram 分支。",
+      "candidate_sha256": "6ff9f9d2d19b927be974d95b35318ffb752267a1755b5fdc31db5e0e0114d180"
+    }
+  ],
+  "lanes": [
+    {
+      "title": "固定開發集",
+      "caption": "作者回報的逐折平均 ROC-AUC。每列是同篇、同協定的配對比較。",
+      "items": [
+        {
+          "revision": "cfb21e70392c4df8bd8f8d2909c986f4",
+          "label": "九分支融合",
+          "baseline": 0.79465123,
+          "candidate": 0.79881458
+        },
+        {
+          "revision": "c3a53f12d8394ea78eb5c3afeed5f520",
+          "claim": "C2",
+          "label": "Hist 分支加入",
+          "baseline": 0.79881458,
+          "candidate": 0.79901597
+        }
+      ]
+    },
+    {
+      "title": "獨立 Holdout 與後續重用",
+      "caption": "首輪與後續重用分開標示。重用 Holdout 未提供一份新的獨立驗證。",
+      "items": [
+        {
+          "revision": "cfb21e70392c4df8bd8f8d2909c986f4",
+          "claim": "C1",
+          "label": "首次凍結方案檢查",
+          "baseline": 0.79638618,
+          "candidate": 0.79841925
+        },
+        {
+          "revision": "c3a53f12d8394ea78eb5c3afeed5f520",
+          "claim": "C2",
+          "label": "同一 Holdout 再檢查",
+          "baseline": 0.79841925,
+          "candidate": 0.79882277
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "title": "近期還款窗口何時有用？",
+      "steps": [
+        {
+          "revision": "1ee5178bf6fa454eabb4d47d58b46937",
+          "claim": "C2",
+          "label": "開始的觀察",
+          "finding": "加上近 90 天還款窗口時，變化與種子雜訊相近。近期訊號能否提供額外資訊仍待釐清。"
+        },
+        {
+          "revision": "2b8f811212db436898626ec4abe7aac1",
+          "claim": "C1",
+          "label": "同一研究者接續驗證",
+          "finding": "排除全期行為特徵後，近期窗口的增量較大。這提供了「資訊重疊」的解釋，適用於該研究的分割和特徵設定。"
+        }
+      ]
+    }
+  ]
+}

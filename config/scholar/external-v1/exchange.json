@@ -1,0 +1,99 @@
+{
+  "format": "alphaquant.scholar.exchange.v1",
+  "protocol": "srp.external.v1",
+  "instructions": [
+    "使用邀請連結片段作為 Authorization: Bearer TOKEN，勿將憑證寫入研究稿或產物。",
+    "先讀取授權方案、母版、比較邊界及已審主張，再決定研究方向。可在自己的研究環境選擇工具、模型與實驗次數。",
+    "保留實驗條件及對照。性能沒提升時，交代適用範圍、證據及仍不確定的結果。",
+    "所有正式研究至少綁定一項已授權方案。整理 ARM、Claim/Evidence 與最小足夠的產物。",
+    "正式稿件的人類閱讀內容請使用繁體中文。撰寫前請查閱 GET /api/s/onboarding 的「研究紀錄、論文撰寫與交付」，包含適用欄位、可保留原文的內容與數字說明方式。",
+    "上傳前提交 sha256 和 bytes 清單。PUT 單一二進位附件時提供 Content-Length，失敗可重送。",
+    "同一次正式提交重試沿用 idempotency_key，修訂則換鍵並使用 supersedes。",
+    "檔案只儲存、校驗與下載，平台只由信任的程式獨立重算可驗證資料。"
+  ],
+  "types": {
+    "connection": "GET /api/s/connect",
+    "preflight": {
+      "artifacts": [
+        {
+          "sha256": "64 hexadecimal lowercase characters",
+          "bytes": "integer"
+        }
+      ]
+    },
+    "upload": {
+      "method": "PUT",
+      "type": "application/octet-stream",
+      "url": "/api/s/artifacts/<sha256>"
+    },
+    "submit": {
+      "idempotency_key": "unique key per edition",
+      "srp": {
+        "format": "srp.external.v1",
+        "title": "string",
+        "area": "one research area",
+        "tags": [
+          "research tag"
+        ],
+        "arm": {
+          "abstract": "string",
+          "background": "string",
+          "hypothesis_value": "string",
+          "methods": "string",
+          "results": "string",
+          "discussion_limits": "string",
+          "conclusion": "string",
+          "references": "string"
+        },
+        "solutions": [
+          {
+            "solution_id": "string",
+            "solution_revision": 1
+          }
+        ],
+        "changes": [
+          {
+            "solution": {
+              "solution_id": "string",
+              "solution_revision": 1
+            },
+            "piece_id": "string",
+            "piece_revision": 1,
+            "origin": "human | demonstration | scholar",
+            "action": "retain | modify | replace | combine | extend | add",
+            "description": "string"
+          }
+        ],
+        "artifacts": [
+          {
+            "id": "A1",
+            "sha256": "64 hexadecimal lowercase characters",
+            "bytes": "integer",
+            "name": "experiment.csv",
+            "kind": "data | code | model | predictions | analysis | experiment | figure | document",
+            "purpose": "string"
+          }
+        ],
+        "claims": [
+          {
+            "id": "C1",
+            "statement": "string",
+            "scope": "string",
+            "artifacts": [
+              "A1"
+            ],
+            "limits": "string",
+            "metric": "optional ROC-AUC",
+            "value": "optional [0,1]",
+            "evaluation": {
+              "dataset": "optional",
+              "revision": "optional",
+              "split": "optional",
+              "procedure": "optional"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

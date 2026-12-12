@@ -1,0 +1,80 @@
+{
+  "platform": "Windows-10-10.0.26100-SP0",
+  "python": "3.10.6 (tags/v3.10.6:9c7b4bd, Aug  1 2022, 21:53:49) [MSC v.1932 64 bit (AMD64)]",
+  "executable": "C:\\python_practice\\alphaquant-participatory\\.venv\\Scripts\\python.exe",
+  "cpu_logical_count": 16,
+  "disk_free_gib": 47.53,
+  "executables": {
+    "git": "C:\\Program Files\\Git\\cmd\\git.EXE",
+    "docker": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+    "wsl": "C:\\WINDOWS\\system32\\wsl.EXE",
+    "conda": null,
+    "luna": null,
+    "codex": "C:\\Users\\REVIEWER\\AppData\\Local\\OpenAI\\Codex\\bin\\5449c1f0f26f1f98\\codex.EXE",
+    "node": "C:\\Program Files\\nodejs\\node.EXE"
+  },
+  "new_venv_packages": {
+    "rdagent": null,
+    "pyqlib": null,
+    "pip": "22.2.1",
+    "setuptools": "63.2.0"
+  },
+  "probes": [
+    {
+      "name": "git",
+      "command": [
+        "C:\\Program Files\\Git\\cmd\\git.EXE",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "git version 2.46.2.windows.1",
+      "stderr": "",
+      "seconds": 0.03
+    },
+    {
+      "name": "docker version --format {{json .}}",
+      "command": [
+        "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+        "version",
+        "--format",
+        "{{json .}}"
+      ],
+      "exit_code": 1,
+      "stdout": "{\"Client\":{\"Version\":\"27.3.1\",\"ApiVersion\":\"1.47\",\"DefaultAPIVersion\":\"1.47\",\"GitCommit\":\"ce12230\",\"GoVersion\":\"go1.22.7\",\"Os\":\"windows\",\"Arch\":\"amd64\",\"BuildTime\":\"Fri Sep 20 11:42:27 2024\",\"Context\":\"desktop-linux\"},\"Server\":null}",
+      "stderr": "error during connect: Get \"http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.47/version\": open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.",
+      "seconds": 0.31
+    },
+    {
+      "name": "wsl --status",
+      "command": [
+        "C:\\WINDOWS\\system32\\wsl.EXE",
+        "--status"
+      ],
+      "status": "TimeoutExpired",
+      "seconds": 8.02
+    },
+    {
+      "name": "wsl --list --verbose",
+      "command": [
+        "C:\\WINDOWS\\system32\\wsl.EXE",
+        "--list",
+        "--verbose"
+      ],
+      "status": "TimeoutExpired",
+      "seconds": 8.02
+    },
+    {
+      "name": "node --version",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "v14.17.1",
+      "stderr": "",
+      "seconds": 0.05
+    }
+  ],
+  "luna_or_codex_launched": false,
+  "upstream_imported": false
+}

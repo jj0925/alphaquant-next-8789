@@ -1,0 +1,324 @@
+{
+  "format": "alphaquant.m.demonstration.v1",
+  "id": "home-aloan-mother",
+  "revision": "home-aloan-mother-v1",
+  "commit": "b09f9158177f74b4a2077bd6b666dde6b121fbc9",
+  "parent": {
+    "solution_id": "home-aloan",
+    "solution_revision": 1
+  },
+  "title": "Home Aloan 研究母版",
+  "provenance": "AI 示範實作",
+  "review": "尚待平台 E 獨立核驗",
+  "summary": "七表歷史、還款行為與逐折期數是主要增量。三支 LightGBM 和一支 CPU XGBoost 以等權融合。",
+  "metrics": [
+    {
+      "label": "開發五折 OOF",
+      "value": 0.796974851,
+      "rows": 246008,
+      "scope": "development_cv"
+    },
+    {
+      "label": "一次獨立 Holdout",
+      "value": 0.800330899,
+      "rows": 61503,
+      "scope": "independent_holdout"
+    },
+    {
+      "label": "Kaggle 官方晚交",
+      "value": null,
+      "scope": "official_late_submission",
+      "note": "尚無官方分數"
+    },
+    {
+      "label": "原冠軍歷史 Private 榜",
+      "value": 0.8057,
+      "scope": "champion_private_leaderboard"
+    }
+  ],
+  "limits": [
+    "開發折同時供早停與選模。Holdout 與 Kaggle 的樣本和程序各自獨立。",
+    "CPU 上的小型 DAE 對照無法回答大型 DAE 的效果。XGBoost 五折約 108 分鐘，GOSS 約 13 分鐘。",
+    "同日排序修正版留有獨立重建紀錄，其首折結果不屬於凍結母版。",
+    "開發實驗建議預先鎖定比較條件。配對讀取 OOF 不提供獨立的外部驗證。"
+  ],
+  "pieces": [
+    {
+      "piece": "P01",
+      "status": "adopted",
+      "summary": "七表歷史以申請為主鍵對齊。單表 0.766189，七表同折 0.795050。",
+      "resources": [
+        "features",
+        "feature-cache"
+      ]
+    },
+    {
+      "piece": "P02",
+      "status": "mixed",
+      "summary": "採用日期窗口及逾期行為。另測試的 71 欄公開特徵包使同折 0.795635 降至 0.793788。",
+      "resources": [
+        "behavior",
+        "feature-cache"
+      ]
+    },
+    {
+      "piece": "P03",
+      "status": "mixed",
+      "summary": "保留申請金額與年金等比率。移除跨機構負債後五折 +0.000080，分折方向不一。",
+      "resources": [
+        "features",
+        "development"
+      ]
+    },
+    {
+      "piece": "P04",
+      "status": "adopted",
+      "summary": "97 欄還款、逾期及衰減行為使五折 0.794204 升至 0.794664，五折方向一致。",
+      "resources": [
+        "behavior",
+        "development"
+      ]
+    },
+    {
+      "piece": "P05",
+      "status": "adopted",
+      "summary": "逐折學習期數再推估 APR。移除整組四欄，兩折各降 0.000918、0.001479。各 APR 欄的獨立效益未測。",
+      "resources": [
+        "term",
+        "development"
+      ]
+    },
+    {
+      "piece": "P06",
+      "status": "comparison",
+      "summary": "四欄近鄰違約率同折下降約 0.000557。比較僅涵蓋本次距離、缺值及成員設定。",
+      "resources": [
+        "fidelity",
+        "development"
+      ]
+    },
+    {
+      "piece": "P07",
+      "status": "mixed",
+      "summary": "Ridge 選 58 欄後下游樹模型下降 0.006830。另一支 GOSS 分支保留折內 gain 前 256 欄。",
+      "resources": [
+        "fidelity",
+        "models"
+      ]
+    },
+    {
+      "piece": "P08",
+      "status": "adopted",
+      "summary": "三支 LightGBM 加一支 CPU XGBoost。CatBoost 首折約 36 分，加入參照組約 +0.00019。",
+      "resources": [
+        "recipe",
+        "models"
+      ]
+    },
+    {
+      "piece": "P09",
+      "status": "limited",
+      "summary": "小型 CPU MLP 0.770136，DAE＋MLP 0.766424。大型 DAE 與完整神經融合仍待驗證。",
+      "resources": [
+        "fidelity",
+        "development"
+      ]
+    },
+    {
+      "piece": "P10",
+      "status": "adopted",
+      "summary": "固定分層五折，依申請鍵保存 OOF。凍結後才讀一次 Holdout 標籤。",
+      "resources": [
+        "recipe",
+        "predictions"
+      ]
+    },
+    {
+      "piece": "P11",
+      "status": "comparison",
+      "summary": "同一外折的固定平均 0.795395、Ridge 0.795384、ExtraTrees 0.795348。",
+      "resources": [
+        "fidelity",
+        "development"
+      ]
+    },
+    {
+      "piece": "P12",
+      "status": "comparison",
+      "summary": "加入收入後 ExtraTrees 由 0.795348 到 0.795356，低於固定平均。冠軍完整高層堆疊尚未重建。",
+      "resources": [
+        "fidelity",
+        "development"
+      ]
+    },
+    {
+      "piece": "P13",
+      "status": "adopted",
+      "summary": "四個家族等權平均。只改權重可重播同一批 OOF，無需重訓。",
+      "resources": [
+        "recipe",
+        "predictions"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "guide",
+      "title": "繼承指南",
+      "path": "docs/SCHOLAR_GUIDE.md",
+      "access": "local",
+      "upstream": [],
+      "summary": "依研究方向選擇可重用資源。"
+    },
+    {
+      "id": "fidelity",
+      "title": "十三塊拼圖完整對照",
+      "path": "docs/FIDELITY.md",
+      "access": "local",
+      "upstream": [],
+      "summary": "每項方法的作者來源、證據及限制。"
+    },
+    {
+      "id": "development",
+      "title": "開發實驗結果與成本",
+      "path": "docs/PERFORMANCE.md",
+      "access": "local",
+      "upstream": [],
+      "summary": "首折與五折的比較範圍分開標示。"
+    },
+    {
+      "id": "recipe",
+      "title": "凍結方案與權重",
+      "path": "protocol/mother-v1.json",
+      "access": "local",
+      "upstream": [
+        "models"
+      ],
+      "summary": "只調整融合時讀取同一批 OOF。"
+    },
+    {
+      "id": "splits",
+      "title": "開發切分規約",
+      "path": "protocol/development.json",
+      "access": "local",
+      "upstream": [],
+      "summary": "切分變更須重做矩陣、訓練及 OOF。"
+    },
+    {
+      "id": "features",
+      "title": "多表特徵程式",
+      "path": "src/features.py",
+      "access": "local",
+      "upstream": [
+        "splits"
+      ],
+      "summary": "變更資料時間條件後重算受影響的欄族。"
+    },
+    {
+      "id": "behavior",
+      "title": "還款行為程式",
+      "path": "src/behavior.py",
+      "access": "local",
+      "upstream": [
+        "features"
+      ],
+      "summary": "改動後重算使用此特徵的兩個分支。"
+    },
+    {
+      "id": "term",
+      "title": "逐折期數與 APR 程式",
+      "path": "src/fold_candidates.py",
+      "access": "local",
+      "upstream": [
+        "features",
+        "splits"
+      ],
+      "summary": "更新期數模型後重算期數分支。"
+    },
+    {
+      "id": "feature-cache",
+      "title": "凍結特徵與矩陣",
+      "path": "runs/mother-v1-assets/features-asof",
+      "access": "operator",
+      "upstream": [
+        "features",
+        "behavior",
+        "splits"
+      ],
+      "summary": "唯讀本機快取。逐筆衍生物尚未確認跨使用者授權。"
+    },
+    {
+      "id": "models",
+      "title": "20 個凍結折模型與資產索引",
+      "path": "runs/mother-v1-assets/manifest.json",
+      "access": "operator",
+      "upstream": [
+        "feature-cache",
+        "term"
+      ],
+      "summary": "重用既有模型可跳過訓練。索引列出檔名、大小與 SHA-256。"
+    },
+    {
+      "id": "predictions",
+      "title": "開發 OOF 與最終融合",
+      "path": "runs/mother-v1-assets/cv-portable-four-mean/oof.npz",
+      "access": "operator",
+      "upstream": [
+        "models",
+        "splits"
+      ],
+      "summary": "逐筆結果的跨使用者權利尚待確認。"
+    },
+    {
+      "id": "receipt",
+      "title": "既有獨立 Holdout 聚合結果",
+      "path": "runs/holdout-final/result.json",
+      "access": "local",
+      "upstream": [
+        "recipe",
+        "models"
+      ],
+      "summary": "只含既有聚合結果及來源雜湊。"
+    },
+    {
+      "id": "replay",
+      "title": "乾淨環境重播收據",
+      "path": "runs/clean-release-verification.json",
+      "access": "local",
+      "upstream": [
+        "recipe",
+        "models"
+      ],
+      "summary": "母版作者的重現證據。"
+    },
+    {
+      "id": "rights",
+      "title": "資料與產物使用範圍",
+      "path": "docs/SOURCES_AND_RIGHTS.md",
+      "access": "local",
+      "upstream": [],
+      "summary": "官方 test、原始資料及 Holdout 屬評估端。"
+    },
+    {
+      "id": "paired-development",
+      "title": "四分支配對開發資料",
+      "path": "paired-development.csv",
+      "access": "local-development",
+      "upstream": [
+        "splits",
+        "models"
+      ],
+      "summary": "246,008 筆同折 OOF，附標籤、粗分組與四分支分數，已移除申請 ID。限本機授權研究。"
+    },
+    {
+      "id": "paired-development-receipt",
+      "title": "配對開發資料的雜湊與限制",
+      "path": "paired-development.json",
+      "access": "local-development",
+      "upstream": [
+        "paired-development"
+      ],
+      "summary": "固定開發集與四個上游 OOF 雜湊。無 Holdout 與官方 test。"
+    }
+  ]
+}

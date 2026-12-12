@@ -1,0 +1,1847 @@
+[
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": ".devcontainer/Dockerfile",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/.devcontainer/Dockerfile",
+    "bytes": 361,
+    "sha256": "c75ac7683563abef35b2a1a38fc72c2c5f04821087886edab1c5f6c63142e3b1"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "LICENSE",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/LICENSE",
+    "bytes": 1141,
+    "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "README.md",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/README.md",
+    "bytes": 41910,
+    "sha256": "b68ff14551944e1821023ae54a090fc0aabaad58170165cc9c17c6e0e7290c13"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "docs/installation_and_configuration.rst",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/docs/installation_and_configuration.rst",
+    "bytes": 25637,
+    "sha256": "001bc519cc278819ca7dc8a983df58175d1547d23628d287001a2b7335478835"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "docs/scens/quant_agent_fin.rst",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/docs/scens/quant_agent_fin.rst",
+    "bytes": 5216,
+    "sha256": "4e7716b8171f866af7b09fa7a67ac36bc315535650a7abe8a8bd4731b5670bbc"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "pyproject.toml",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/pyproject.toml",
+    "bytes": 2651,
+    "sha256": "e77338c6f024c70adfeab8518227774fa5ecd14b421eba139d2c20f6148b3352"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/app/cli.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/app/cli.py",
+    "bytes": 6041,
+    "sha256": "237623cef389552dcc7a28b6d9c6c34143c0d49fe06ed31dea716951f7c64505"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/app/qlib_rd_loop/conf.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/app/qlib_rd_loop/conf.py",
+    "bytes": 6166,
+    "sha256": "1a5f1fb42456694b759acc78f5e301b2ff8227fc1e190dc4cdf65855e5bf31c3"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/app/qlib_rd_loop/factor.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/app/qlib_rd_loop/factor.py",
+    "bytes": 1999,
+    "sha256": "819bbdab43888682735766ad3842b0e15b83d9286af59b5e96072da75e5db2d0"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/app/qlib_rd_loop/factor_from_report.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/app/qlib_rd_loop/factor_from_report.py",
+    "bytes": 6894,
+    "sha256": "ee74ac7e9a53adb1cccaf3e457925b9afcece43f1c801a95ff3010b9462e82ce"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/app/qlib_rd_loop/model.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/app/qlib_rd_loop/model.py",
+    "bytes": 1350,
+    "sha256": "4b4674381d4f68f4d1f76c77859647744119c3496f75b8f348f09cfc5d77bcbf"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/app/qlib_rd_loop/prompts.yaml",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/app/qlib_rd_loop/prompts.yaml",
+    "bytes": 612,
+    "sha256": "962a77f019bbcc53eb58abf9aff7b289747f5403f44fb6207d17bba4f810ca2c"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/app/qlib_rd_loop/quant.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/app/qlib_rd_loop/quant.py",
+    "bytes": 6856,
+    "sha256": "f3e4d2f2bb74b12578860386ec96fc0d0c6f628105109a4d0db7091f254dbb2a"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/CoSTEER/__init__.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/CoSTEER/__init__.py",
+    "bytes": 7284,
+    "sha256": "3df36fd93ef3c6fa9a8044da923166e554357c39fa9f54c997e32b70ed49e62f"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/CoSTEER/config.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/CoSTEER/config.py",
+    "bytes": 1142,
+    "sha256": "1ed73961c392bf62897cfb510814f1b244ecadea7aa9c88599557e4acae228ad"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/CoSTEER/evaluators.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/CoSTEER/evaluators.py",
+    "bytes": 13957,
+    "sha256": "3009fea65dadcb225bf0776374870bc6aa225132663fad8d87d71274e9becc32"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/CoSTEER/evolvable_subjects.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/CoSTEER/evolvable_subjects.py",
+    "bytes": 1158,
+    "sha256": "3f0227e729ba4a8091f556f1f9a7ca150c60fe47e22d117e4b2e1a6591e86eaf"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/CoSTEER/evolving_strategy.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/CoSTEER/evolving_strategy.py",
+    "bytes": 7278,
+    "sha256": "479b3906a9d3ef1e3a3c19dc8505558b273de883351a83d800e417a8e3a6a706"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/CoSTEER/knowledge_management.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/CoSTEER/knowledge_management.py",
+    "bytes": 49323,
+    "sha256": "97c82c8974495bbdbb7dd0b85bfba4c0b2b204093f2c64021ee2c6de542bbcd8"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/CoSTEER/prompts.yaml",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/CoSTEER/prompts.yaml",
+    "bytes": 498,
+    "sha256": "51a8d6af475bbae2341e103728aac4e277b5ba27f6cf7e7a96a34025ac3d5fdd"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/CoSTEER/task.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/CoSTEER/task.py",
+    "bytes": 430,
+    "sha256": "a803c96793b4f4116ae3b9545c9ea1af93c31bb04fc9fa801dadb49ad8bac4f8"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/conf.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/conf.py",
+    "bytes": 2764,
+    "sha256": "035da577d501dd9c536af0024f85c8ac287e321787787dd91bb0929271187279"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/ensemble/__init__.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/ensemble/__init__.py",
+    "bytes": 6221,
+    "sha256": "e955483f2ea27ba877a0ef08a1244084390bd7953e2c8d2f2ec91f910645a059"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/ensemble/conf.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/ensemble/conf.py",
+    "bytes": 101,
+    "sha256": "95fed67360a04f390260643db9ab2f1d3b53b726e8087cb86174de55116174e7"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/ensemble/eval.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/ensemble/eval.py",
+    "bytes": 3914,
+    "sha256": "ab90b08b4588c7c2c46c2b1d93e5773a44c85de0102f6a47ac9b1a4ca0997e2d"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/ensemble/eval_tests/ensemble_test.txt",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/ensemble/eval_tests/ensemble_test.txt",
+    "bytes": 5154,
+    "sha256": "51dacd11cfe40f4acb04b313acf211988b390f7b9c26d271824c4eea73a275ce"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/ensemble/exp.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/ensemble/exp.py",
+    "bytes": 386,
+    "sha256": "4ae8b64029f06b5eba61f93743e099afeaa2d965aec52e53f18f6f1bd8b75d5b"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/ensemble/prompts.yaml",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/ensemble/prompts.yaml",
+    "bytes": 4991,
+    "sha256": "8c0e2672fd0a79aad8b9886bf7d1039b94797c6a34c0ca06475b9ac461796327"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/ensemble/test.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/ensemble/test.py",
+    "bytes": 1679,
+    "sha256": "3d4b6f3383764674343ca5de60b852d00b7d45a55c0455571e2fbe6dbb75bf5f"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/feature/__init__.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/feature/__init__.py",
+    "bytes": 5574,
+    "sha256": "a52b0687f5d5de72147e9e92e91a84caf30cbfeb141d71f9bd0b0aa57640c97b"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/feature/eval.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/feature/eval.py",
+    "bytes": 3284,
+    "sha256": "4efaf5ad251eb8b04833594de56097f712b0e12aa2a14927c24b127c96cfda9a"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/feature/eval_tests/feature_test.txt",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/feature/eval_tests/feature_test.txt",
+    "bytes": 4036,
+    "sha256": "0a2f0785d694f555277af7b41fb73c975c254a2a23431cd7d97bfa6e971b4200"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/feature/exp.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/feature/exp.py",
+    "bytes": 385,
+    "sha256": "d630acc18da79df8a1b4993ccb8637b2ac91da1fc0c1fd7f24f812d5c648539a"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/feature/prompts.yaml",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/feature/prompts.yaml",
+    "bytes": 5751,
+    "sha256": "9ac63e8ec5094c56f87a741794a5e35f43f553856f70ade90caa9e747b30de79"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/feature/test.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/feature/test.py",
+    "bytes": 1372,
+    "sha256": "61023b56d99fbe2d9e1a579952371ee4442b76c9f7451feefdd9e57226750c55"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/model/__init__.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/model/__init__.py",
+    "bytes": 7189,
+    "sha256": "47d4942961ea3a1ad8d60e76808d18573abde57c2a660c4d3e3af6948933108e"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/model/eval.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/model/eval.py",
+    "bytes": 4980,
+    "sha256": "8834064119c896ec8d544a30217b3fc9eefc9bc285478a214536347b8cf357c3"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/model/eval_tests/model_test.txt",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/model/eval_tests/model_test.txt",
+    "bytes": 3571,
+    "sha256": "24bd60ea8812dab5fa8006b142ae4faeb56513e53a783fc8c9234f655278d877"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/model/exp.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/model/exp.py",
+    "bytes": 614,
+    "sha256": "d93538f034459adfdf38964bb665bd524b0bb9090ba2baed48c2df73782f6ff3"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/model/prompts.yaml",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/model/prompts.yaml",
+    "bytes": 8149,
+    "sha256": "df7bdafd83e40a52df17a1a8a2b8bac53db8c4f1da74a592965f697362c038b1"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/model/test.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/model/test.py",
+    "bytes": 2499,
+    "sha256": "b7bbc08c94a9d0e9427b2207c26e310c3f6aef59adf65925c1c170128031464e"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/pipeline/__init__.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/pipeline/__init__.py",
+    "bytes": 6167,
+    "sha256": "d76f1959bd365aa663ccc90d3d741e6a891b32ecb9279a22a298beed4ac90946"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/pipeline/eval.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/pipeline/eval.py",
+    "bytes": 17545,
+    "sha256": "3e3b9c2d206f1ccc58e937e1c9f772f1980bb06022e79958388714aef80ac851"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/pipeline/eval_tests/submission_format_test.txt",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/pipeline/eval_tests/submission_format_test.txt",
+    "bytes": 3819,
+    "sha256": "53e2dd01f54c6354b32f4fb8ce958efe1cf8f269879db840d0a4af89b93bfaec"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/pipeline/exp.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/pipeline/exp.py",
+    "bytes": 439,
+    "sha256": "258ad59658d50caf8563f7a079dd6fdc4432a89bca190b797750b3b62672df41"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/pipeline/prompts.yaml",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/pipeline/prompts.yaml",
+    "bytes": 23905,
+    "sha256": "7f8ebf835d365dfb6526384cbfcb6732d5deefd3725643e217cfa0f6dd987d21"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/raw_data_loader/README.md",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/raw_data_loader/README.md",
+    "bytes": 293,
+    "sha256": "18f186bd765fa6ab19b04d321790849fee97c97bcb671e023e2fb548ed3b0c22"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/raw_data_loader/__init__.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/raw_data_loader/__init__.py",
+    "bytes": 9766,
+    "sha256": "c7cfddcd897baebeadf0f68ea79a986a3a9906dd057234e23852ac0120c0b6b2"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/raw_data_loader/conf.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/raw_data_loader/conf.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/raw_data_loader/eval.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/raw_data_loader/eval.py",
+    "bytes": 4106,
+    "sha256": "1783224431c6a760ead340326dbd07a283379c4340b116107e8c0df51d6c8e05"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/raw_data_loader/eval_tests/data_loader_test.txt",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/raw_data_loader/eval_tests/data_loader_test.txt",
+    "bytes": 2677,
+    "sha256": "65252dcb69275e894831a8758093c9fe19453dc8e6a3ddc6becf1b8349c58dd9"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/raw_data_loader/exp.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/raw_data_loader/exp.py",
+    "bytes": 250,
+    "sha256": "9f89c3e2a4e3b895addf4aef1ec8ee5a30ef7de808efbefec10b53e2ffedf39a"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/raw_data_loader/prompts.yaml",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/raw_data_loader/prompts.yaml",
+    "bytes": 20957,
+    "sha256": "127b636a41b6562240fab78cbf7f44f425d118ae620c0ce5ed02f9691f837a0d"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/raw_data_loader/test.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/raw_data_loader/test.py",
+    "bytes": 995,
+    "sha256": "e7b65e16cf8a032cb8ceb957719785b8dae843a56e9963b6cfd3d4de188cb32f"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/share/doc.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/share/doc.py",
+    "bytes": 1267,
+    "sha256": "a1899349070c1f625ff2b6073209029db59a8e0c2218fed856269fa19ce94f37"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/share/ds_costeer.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/share/ds_costeer.py",
+    "bytes": 345,
+    "sha256": "503f61f4a926801ab2a7dcd4debe65f913776531838effff07c58b7c5e330324"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/share/eval.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/share/eval.py",
+    "bytes": 8236,
+    "sha256": "e31333ef0e51cdda35e715bb449451e72e8784df0980bde737fd0f56710b588a"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/share/notebook.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/share/notebook.py",
+    "bytes": 5401,
+    "sha256": "525bec733fd739f078b3a0abd90d420a4d87faf8bcc91bb7b12b4ab3f83baa53"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/share/prompts.yaml",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/share/prompts.yaml",
+    "bytes": 6150,
+    "sha256": "1dadc607bab4777e82367d7910c50e0e1e0ef6bcc8f00999b6626e20f0d20e80"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/share/util.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/share/util.py",
+    "bytes": 13851,
+    "sha256": "34bc95eaa8d76be65a6b9d904ee2f886d4e6dc496509a2b5bc4df20ac9f16e97"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/utils.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/utils.py",
+    "bytes": 275,
+    "sha256": "3745ebdf8ac0c25c5c3769ba3d488f36786daf7f347ef17b7748be16dc615d2f"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/workflow/__init__.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/workflow/__init__.py",
+    "bytes": 5355,
+    "sha256": "9d50d78671328b24672896902b9ea372147d3649160ca7917f7b358e00fc9cd7"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/workflow/eval.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/workflow/eval.py",
+    "bytes": 7532,
+    "sha256": "a01abc1cff36740d4a67d509927db3111b31f322c460ea04235c2c34c07ebb20"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/workflow/eval_tests/submission_format_test.txt",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/workflow/eval_tests/submission_format_test.txt",
+    "bytes": 3253,
+    "sha256": "881ef9c904dfcd81949a0e59cf260f23c6b965227ae57f2d38b84e2b0e7bcba0"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/workflow/exp.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/workflow/exp.py",
+    "bytes": 503,
+    "sha256": "12bae500a080d4c876f77d8ddd79d99e3b2fa7ac37208d672ce89901752460dc"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/workflow/prompts.yaml",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/workflow/prompts.yaml",
+    "bytes": 6677,
+    "sha256": "963ad741230c7d4d008390de73d6a7d5e357375156c0508b1b325fe065d8750c"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/data_science/workflow/test.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/data_science/workflow/test.py",
+    "bytes": 2289,
+    "sha256": "990090078c6ef19e815c3eec3a46980f6e91ceb77e773751600639bf39f5aa0a"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/factor_coder/__init__.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/factor_coder/__init__.py",
+    "bytes": 1297,
+    "sha256": "a6c96316da9c19613040f7e5db64dae59292e337537df836f62485e8360c0259"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/factor_coder/config.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/factor_coder/config.py",
+    "bytes": 1675,
+    "sha256": "24d6123ad664046e343d88f9f50f09154e730b06f038381cfec0ab9f58f8bb4c"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/factor_coder/eva_utils.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/factor_coder/eva_utils.py",
+    "bytes": 21733,
+    "sha256": "8a8eaa7329c54e1dd89784bca3f94b8d34a96870b54241ab82377791246b5982"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/factor_coder/evaluators.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/factor_coder/evaluators.py",
+    "bytes": 6221,
+    "sha256": "90f94d14e436a50153204da7994cbf6e7d93b54a9bd2a7278c10c4de72eb9255"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/factor_coder/evolving_strategy.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/factor_coder/evolving_strategy.py",
+    "bytes": 8657,
+    "sha256": "0fcc0f7114e437e37acce8db893c41b577d48017b83f5f4671a8017246a4383e"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/factor_coder/factor.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/factor_coder/factor.py",
+    "bytes": 9527,
+    "sha256": "17d44cceb61f635b54a9169c1518b5455a795743d1a066059fb77bff86597016"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/factor_coder/factor_execution_template.txt",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/factor_coder/factor_execution_template.txt",
+    "bytes": 379,
+    "sha256": "e28b776d0f470a78a0766cdf6fccbcde3a27dcb36739dc5cf382f746f42d85f9"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/factor_coder/prompts.yaml",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/factor_coder/prompts.yaml",
+    "bytes": 12502,
+    "sha256": "8c6cfc174915bff8b173e959611ffc4e946a19aa406634f0a1eb261725a0efce"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/finetune/__init__.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/finetune/__init__.py",
+    "bytes": 16543,
+    "sha256": "860cb6412aaddbfdf04dc0a3a24eb3267e2679e492f0d6b22217ffbfd2b54f2d"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/finetune/conf.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/finetune/conf.py",
+    "bytes": 14145,
+    "sha256": "9ff71e8938a0ea8914136e5662c08eb46ec8bb0db9b090647e24bbbdbfa249cb"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/finetune/eval.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/finetune/eval.py",
+    "bytes": 16472,
+    "sha256": "d61bc6c6e23fd12878b985ea26daf2135f1a8273ed0581408df6031d48456953"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/finetune/exp.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/finetune/exp.py",
+    "bytes": 1267,
+    "sha256": "a02b23e4f26113657e1c782cb0d50ceff7a0fb94e6228a411cd6e9aa0f5991db"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/finetune/prompts.yaml",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/finetune/prompts.yaml",
+    "bytes": 34726,
+    "sha256": "660998730ca2c83667c265d62c4248bcfd334a1c32cea3626cf2d9f0c5e2f2ec"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/finetune/unified_validator.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/finetune/unified_validator.py",
+    "bytes": 12811,
+    "sha256": "85b577d14324b491c91a121d1f609fb15904aebbd2cb1be2a8292238b95dee63"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/model_coder/__init__.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/model_coder/__init__.py",
+    "bytes": 853,
+    "sha256": "030387281fe6e0caf2c1adab47eb8b8542c44552b6b88e46c7c25d4e424bbc79"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/model_coder/benchmark/eval.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/model_coder/benchmark/eval.py",
+    "bytes": 2838,
+    "sha256": "54058c80645862de051295bae1dd32f41f7606b9a244ff112b88f5a434df50c7"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/model_coder/benchmark/gt_code/A-DGN.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/model_coder/benchmark/gt_code/A-DGN.py",
+    "bytes": 4770,
+    "sha256": "b4f3cfdccf66b8edfda74ae021c3c7e33995ddfd9520780a8dc32ef9d8c28fbc"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/model_coder/benchmark/gt_code/dirgnn.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/model_coder/benchmark/gt_code/dirgnn.py",
+    "bytes": 2789,
+    "sha256": "9fef1517cd90f771b2df5bd56ade692c0a5bb000f01dbe104aaa2a82158f08c6"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/model_coder/benchmark/gt_code/gpsconv.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/model_coder/benchmark/gt_code/gpsconv.py",
+    "bytes": 7025,
+    "sha256": "b7b3ce516215a370ad9acfca17bf4d817753f5bc2a48f1c10e36816abc3a562f"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/model_coder/benchmark/gt_code/linkx.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/model_coder/benchmark/gt_code/linkx.py",
+    "bytes": 6293,
+    "sha256": "a6bc0954efdce8ec5a968a8293ec84ed94a59b9f65ea52ed41ce61945d6f852f"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/model_coder/benchmark/gt_code/pmlp.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/model_coder/benchmark/gt_code/pmlp.py",
+    "bytes": 3976,
+    "sha256": "81f140a1a17c3ef0d8b83442aaa5dabdc29bfb0c126f91815d232b18fc04e7ce"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/model_coder/benchmark/gt_code/visnet.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/model_coder/benchmark/gt_code/visnet.py",
+    "bytes": 43072,
+    "sha256": "0bcdc0785ca3f33b82c15a66f413bba606da5d48e4af8e6752b2c4a257b5af74"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/model_coder/conf.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/model_coder/conf.py",
+    "bytes": 1205,
+    "sha256": "28cda476cd6fde9f60861c82c236881abd3d1bc9dc089c055262199e3e479647"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/model_coder/eva_utils.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/model_coder/eva_utils.py",
+    "bytes": 6234,
+    "sha256": "8741e86dedd525eb44e17fc0c6c1d1cc79dd3c2990d4b8f6a8a42bd50cd09232"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/model_coder/evaluators.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/model_coder/evaluators.py",
+    "bytes": 4437,
+    "sha256": "22e3b20c5a12f1dc46e35135bde48d0270481aa53e085686c3de7e26355fb479"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/model_coder/evolving_strategy.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/model_coder/evolving_strategy.py",
+    "bytes": 3997,
+    "sha256": "05b0f7064dd7e95bc8a1851e4d3f66a635d80b6c16dd628de9c37c1f03a4beac"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/model_coder/gt_code.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/model_coder/gt_code.py",
+    "bytes": 4827,
+    "sha256": "d997ef638e8cec27883a8207fe55bf0545970ab3c6c1cf6c1e63d9f78112a111"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/model_coder/model.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/model_coder/model.py",
+    "bytes": 6434,
+    "sha256": "e907e683b4dcf8580fd99d1ba69263f46de949a3e47631e7f63206762b5f5c01"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/model_coder/model_execute_template_v1.txt",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/model_coder/model_execute_template_v1.txt",
+    "bytes": 1441,
+    "sha256": "63cfdf0583d250d59f7e7ac667e5afe4241bc5ba09a07d084bb66df2b80294d8"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/model_coder/model_execute_template_v2.txt",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/model_coder/model_execute_template_v2.txt",
+    "bytes": 867,
+    "sha256": "1d94c8f408f5a2b72d47dc1a9ff8193850fab032017683da9ff8d96c13481d7b"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/model_coder/one_shot/__init__.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/model_coder/one_shot/__init__.py",
+    "bytes": 1246,
+    "sha256": "ec3a828dcc816c1b859729e580083d9bb93e0791b0e8f83a32d0afce7e0864b2"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/model_coder/one_shot/prompt.yaml",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/model_coder/one_shot/prompt.yaml",
+    "bytes": 1696,
+    "sha256": "d6daa3a7c91b27755f35122f704ffd490db9a6eaabfe8ddbcb32bcc45a0246f5"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/model_coder/prompts.yaml",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/model_coder/prompts.yaml",
+    "bytes": 9468,
+    "sha256": "1a7564fcffd724e296e95d000c418867fca436508ef51168138616de08df2e37"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/model_coder/task_loader.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/model_coder/task_loader.py",
+    "bytes": 4816,
+    "sha256": "b0301983bb33224a575639c91ca600199979e2f9cb8bb794c9252e329a0634f4"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/rl/__init__.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/rl/__init__.py",
+    "bytes": 58,
+    "sha256": "88a54d43915ebc376f2bd1c8e8f8c197b4d511890b2f17511cd28fcf1da3d5ad"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/rl/costeer.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/rl/costeer.py",
+    "bytes": 4760,
+    "sha256": "0877eb88b36fe908c3b500c8322dc54440cc1f8437478aaf6c4cb3832dddafc9"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/coder/rl/prompts.yaml",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/coder/rl/prompts.yaml",
+    "bytes": 3128,
+    "sha256": "b9581201d5ecf1428b181ddfa6679662dea8c150be61b2679a6e6a71e106876c"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/knowledge_management/graph.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/knowledge_management/graph.py",
+    "bytes": 16244,
+    "sha256": "de316b949525afedf1e844018a9e4e7124a863e332bb27680e11b14680064c8a"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/knowledge_management/vector_base.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/knowledge_management/vector_base.py",
+    "bytes": 6456,
+    "sha256": "c4d3dac98430c3a700d1ca014d4345a03eba411a904c185b3d0dab990f3ce6d3"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/proposal/__init__.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/proposal/__init__.py",
+    "bytes": 5135,
+    "sha256": "77bd0978b4a762e19b673918edcf5eac3d869f6bdd2515a504dc71f022cb9806"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/proposal/prompts.yaml",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/proposal/prompts.yaml",
+    "bytes": 3930,
+    "sha256": "a5187101d3b281ea0be9e0d974f3bd65706a9e7235221e108a92f689c4e5e44c"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/workflow/conf.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/workflow/conf.py",
+    "bytes": 624,
+    "sha256": "4dc60ad60690ba9a624d05b770779522e14a31649267a5c9b661b923b1761192"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/components/workflow/rd_loop.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/components/workflow/rd_loop.py",
+    "bytes": 10398,
+    "sha256": "eb858b5e258f5a0f1a8c475e852bdae87c492b2765e7f2c52cb629e4240ae901"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/core/conf.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/core/conf.py",
+    "bytes": 4130,
+    "sha256": "7c8c7b0761972c61f2a0a210df40eaca496f89a74a7f20f8aa87fd3b0380d0aa"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/core/developer.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/core/developer.py",
+    "bytes": 1264,
+    "sha256": "a6e90f45913d4be69eb4703726c9edf7300a492dec7c66ab596faec1f890cce1"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/core/evaluation.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/core/evaluation.py",
+    "bytes": 1542,
+    "sha256": "fae7260cc4ba09e302b9c029197745206ae298f0eb2f8a6b85b33798aa7e970b"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/core/evolving_agent.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/core/evolving_agent.py",
+    "bytes": 8516,
+    "sha256": "27f129066c5149441ad95e5d8db0081c9e8e32d4573717d3e30328a0634c9121"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/core/evolving_framework.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/core/evolving_framework.py",
+    "bytes": 5946,
+    "sha256": "5969c0c5e5a9396e09c73c7e37b4e2601b8ea7224a7014510c8af47f3da49a64"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/core/exception.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/core/exception.py",
+    "bytes": 2010,
+    "sha256": "ad076f7f82d962856deb9ca73df715239efd9b4914264344746dd6d5803c45ff"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/core/experiment.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/core/experiment.py",
+    "bytes": 20915,
+    "sha256": "c4bf3546b5b0d68968cfe5009c61b555c9f0ca2e1ec26398386d74a2bc154986"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/core/interactor.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/core/interactor.py",
+    "bytes": 788,
+    "sha256": "be8360de21bd838b8f043b9069bc9072e5490980ce020beb597836bcbcd0c6c1"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/core/knowledge_base.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/core/knowledge_base.py",
+    "bytes": 1203,
+    "sha256": "e6d1655f064b7f1d6746fa485192064b473a124501732a5fbefc7564c13372ba"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/core/prompts.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/core/prompts.py",
+    "bytes": 560,
+    "sha256": "60ea92de876f3dd1ce44c81ec9f32b3d6209916bcf2cec3400893f95a6985b87"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/core/proposal.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/core/proposal.py",
+    "bytes": 16531,
+    "sha256": "a75079ebe976139fea1507d96db4827df8c0839abbd4c9a427302ca7d07059bf"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/core/scenario.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/core/scenario.py",
+    "bytes": 1876,
+    "sha256": "2c65fd4898e5112fa7eb710952200ec282546c63a56db0fe5ff81d9cac563e08"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/core/serialization.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/core/serialization.py",
+    "bytes": 3518,
+    "sha256": "82af88ead5259bdc9147991275c109f28ed4fecb68310e380fb0a245c56f1dd1"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/core/utils.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/core/utils.py",
+    "bytes": 7754,
+    "sha256": "1673203d687b05c0019a71645fd39fb40a77d5b99b6f827d58cdbb4598a8cba5"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/oai/backend/__init__.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/oai/backend/__init__.py",
+    "bytes": 103,
+    "sha256": "08b966a0af16e3e4a0938fa822e9ec2685037347f847d80ab7f0c47fafff08fe"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/oai/backend/base.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/oai/backend/base.py",
+    "bytes": 32896,
+    "sha256": "3708c933a5d3cd389093620f92eb670023a4e63ae6e26e9bd6a02b29fd684a79"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/oai/backend/deprec.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/oai/backend/deprec.py",
+    "bytes": 22912,
+    "sha256": "16b22f037cef44d621c2b50a240e059459225427aac2e5363130bf2bc4819a61"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/oai/backend/litellm.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/oai/backend/litellm.py",
+    "bytes": 9740,
+    "sha256": "02ac5588dd6ab6a259077ded565f5b4be0ed36e44a168bd899596e7bf759e116"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/oai/backend/pydantic_ai.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/oai/backend/pydantic_ai.py",
+    "bytes": 2057,
+    "sha256": "0463ba8220e2766b779ade6362fcfae2973e299e8800f0081e961609e5a2700d"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/oai/llm_conf.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/oai/llm_conf.py",
+    "bytes": 4671,
+    "sha256": "2ea02d3031c719db69b5d28a8c2412b1b39e551362f79eee804299e49bb2a76e"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/oai/llm_utils.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/oai/llm_utils.py",
+    "bytes": 1542,
+    "sha256": "9cbed21cffa8f132d4c257d6e584f6d187b20f68513db93a7ec2e2c95076faba"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/oai/utils/embedding.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/oai/utils/embedding.py",
+    "bytes": 4111,
+    "sha256": "88a3cb7891cd1b367f968428fe867f649b85e6649dc6c451466f3d531edf9801"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/data_science/proposal/exp_gen/trace_scheduler.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/data_science/proposal/exp_gen/trace_scheduler.py",
+    "bytes": 17242,
+    "sha256": "c88fea9666146d30ec6c650d38f9d4411d88e005388f1fe6be833330b9e69764"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/data_science/sing_docker/Dockerfile",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/data_science/sing_docker/Dockerfile",
+    "bytes": 1511,
+    "sha256": "d068aa4c9fc4d57b1c5cdaa7216a9aca745631154f71d815269c422bd28e5ceb"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/finetune/env/docker/llm_finetune/Dockerfile",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/finetune/env/docker/llm_finetune/Dockerfile",
+    "bytes": 526,
+    "sha256": "d9691ebd027b37852c8ebc0198af28e99a7b78f538e2930ab525f6fce6d0a01c"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/finetune/env/docker/opencompass/Dockerfile",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/finetune/env/docker/opencompass/Dockerfile",
+    "bytes": 1173,
+    "sha256": "d0122505f1d4f13f18c2d9eeff58af4d435e81e38d673ffe1997a2a9e3c9de37"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/kaggle/docker/DS_docker/Dockerfile",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/kaggle/docker/DS_docker/Dockerfile",
+    "bytes": 214,
+    "sha256": "4827583432d548e1e61a94923ee8c51ae14924f01811efb7e6170f80093546cd"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/kaggle/docker/kaggle_docker/Dockerfile",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/kaggle/docker/kaggle_docker/Dockerfile",
+    "bytes": 911,
+    "sha256": "349e601e6c38c729e9d72ecb2515a7eefe48473324bb2321bf056582c2cc8ece"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/kaggle/docker/mle_bench_docker/Dockerfile",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/kaggle/docker/mle_bench_docker/Dockerfile",
+    "bytes": 529,
+    "sha256": "ba9b14094c021acdf26a7dcc0be0cd090fc7fa7f484f68570dd9983af664c702"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/developer/factor_coder.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/developer/factor_coder.py",
+    "bytes": 99,
+    "sha256": "b72a79f37f50b881ded0705a2c2f4f8ad616bca3280cd91eb3766dc134c8c790"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/developer/factor_runner.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/developer/factor_runner.py",
+    "bytes": 9802,
+    "sha256": "d2c5864c27332b45a4eda6ad06e1706a84bfc9b3482b7ca45b34290615584988"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/developer/feedback.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/developer/feedback.py",
+    "bytes": 8005,
+    "sha256": "ec2fce044709e083119820d7cb2c1609df8ff429103cabe34ced640cc093bb68"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/developer/model_coder.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/developer/model_coder.py",
+    "bytes": 95,
+    "sha256": "bb68269d9cf42ff040e1feed24daaddfdc4b8b83417ddcc7882a2b16ead3d587"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/developer/model_runner.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/developer/model_runner.py",
+    "bytes": 5765,
+    "sha256": "b67b5f1ad4c863b3b85d1a162d51559315578d1db43ec17d118041f593af4316"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/developer/utils.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/developer/utils.py",
+    "bytes": 7135,
+    "sha256": "d3c14540b30027f2a30c40ff630ae96bbf89575e76ef59e6b90e76ef15a6e692"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/docker/Dockerfile",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/docker/Dockerfile",
+    "bytes": 627,
+    "sha256": "bbfc738c531baa86ee85924b5a6c6e403e0efc7fe416b835a96fca2aa5e3f54f"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/experiment/factor_data_template/README.md",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/experiment/factor_data_template/README.md",
+    "bytes": 862,
+    "sha256": "f3dda5a6626ee121acd70f404c31a4769100c288188ae803bc57d9dff0a4d53d"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/experiment/factor_data_template/generate.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/experiment/factor_data_template/generate.py",
+    "bytes": 737,
+    "sha256": "696803163e0d789dc4575f3783a41cb99c78e81f4755f1cb6db1cf4c1aafa4a0"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/experiment/factor_experiment.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/experiment/factor_experiment.py",
+    "bytes": 3884,
+    "sha256": "451bc9a4b01c73f5d8d30d071c0e54f27f87d001898dbed853e7264b5332af79"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/experiment/factor_from_report_experiment.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/experiment/factor_from_report_experiment.py",
+    "bytes": 483,
+    "sha256": "20630a5e41b7fedea21396b57fa578c08dc31e37db7ad48142b5254515fec2a1"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/experiment/factor_template/README.md",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/experiment/factor_template/README.md",
+    "bytes": 719,
+    "sha256": "12bd081f0e7868611e81027127f04c7d5178fccd625f7521f61b77523a5347d4"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/experiment/factor_template/conf_baseline.yaml",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/experiment/factor_template/conf_baseline.yaml",
+    "bytes": 3365,
+    "sha256": "b6253e3d9c7512f7066088ae27f5440e4a95cb409292ab9529ecb68847ea8385"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/experiment/factor_template/conf_combined_factors.yaml",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/experiment/factor_template/conf_combined_factors.yaml",
+    "bytes": 3139,
+    "sha256": "0701d5f07df62e448ba603b32152630543fc1312dc11790097a6977c69311c70"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/experiment/factor_template/conf_combined_factors_sota_model.yaml",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/experiment/factor_template/conf_combined_factors_sota_model.yaml",
+    "bytes": 3853,
+    "sha256": "134f5beedcb811d6b4f935f12f119a3d55cc9f4124a2eb7581da98142b3db228"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/experiment/factor_template/read_exp_res.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/experiment/factor_template/read_exp_res.py",
+    "bytes": 1869,
+    "sha256": "f0fa6416136f02d7e163d9523cb376c5f42fd8e4d5699485304f2d5614034b70"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/experiment/model_experiment.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/experiment/model_experiment.py",
+    "bytes": 3288,
+    "sha256": "113cdd606a43aeac39ccc46e8938025fa21fac92ef523b1a4f2180395695d098"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/experiment/model_template/README.md",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/experiment/model_template/README.md",
+    "bytes": 697,
+    "sha256": "64869a04ae0c988b43008873a33f3178b5166956823a17d6a0a443d1670d1e29"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/experiment/model_template/conf_baseline_factors_model.yaml",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/experiment/model_template/conf_baseline_factors_model.yaml",
+    "bytes": 3718,
+    "sha256": "bd3e9338789f8bf4fd72e6f38032fd6a642799d0b38dc83a0ea6f043eff4248c"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/experiment/model_template/conf_sota_factors_model.yaml",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/experiment/model_template/conf_sota_factors_model.yaml",
+    "bytes": 3853,
+    "sha256": "134f5beedcb811d6b4f935f12f119a3d55cc9f4124a2eb7581da98142b3db228"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/experiment/model_template/read_exp_res.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/experiment/model_template/read_exp_res.py",
+    "bytes": 1869,
+    "sha256": "f0fa6416136f02d7e163d9523cb376c5f42fd8e4d5699485304f2d5614034b70"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/experiment/prompts.yaml",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/experiment/prompts.yaml",
+    "bytes": 16026,
+    "sha256": "6325f0366075ffc0519a983ac0049c5bf30714479932a7b4d9ba5651ae86d004"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/experiment/quant_experiment.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/experiment/quant_experiment.py",
+    "bytes": 8361,
+    "sha256": "f8aeeec7185d117a31289677e7ffac7dd1c7c4717b28b274be8b1023d36449ea"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/experiment/utils.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/experiment/utils.py",
+    "bytes": 6108,
+    "sha256": "7021a4ea59b42eed7f399a9eda05eadb4c93d796de89e85d681c6b240b322063"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/experiment/workspace.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/experiment/workspace.py",
+    "bytes": 2572,
+    "sha256": "c58ba7a5e2cdc08d105a6dd7f0cdea0309b9d69d83d01219a942b9a37b6ea289"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/factor_experiment_loader/json_loader.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/factor_experiment_loader/json_loader.py",
+    "bytes": 2513,
+    "sha256": "0f0ef3bfcaf8e7a739d7eb58fe03b99d0c9949a527a5a38e2dc5b6fb9e491ff6"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/factor_experiment_loader/pdf_loader.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/factor_experiment_loader/pdf_loader.py",
+    "bytes": 21999,
+    "sha256": "53df3522130751dde6a30f7cccb4223a5c6edc8a1a8ab52f96217cf898f24c7c"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/factor_experiment_loader/prompts.yaml",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/factor_experiment_loader/prompts.yaml",
+    "bytes": 12891,
+    "sha256": "c17fd202fac3fa8c47b1850f6d350207db01ee258a2cc3e1bab46a3ec83f77c4"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/prompts.yaml",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/prompts.yaml",
+    "bytes": 18718,
+    "sha256": "f8a213cb35c6677a9a4a38ccbdfb4b05fe4798090da83764b8fafe0f1dc98a1c"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/proposal/bandit.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/proposal/bandit.py",
+    "bytes": 3528,
+    "sha256": "5ae609b00426bb10f80e5ecd2398ffbe3c0d001af94d35871f9354f9d6d95536"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/proposal/factor_proposal.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/proposal/factor_proposal.py",
+    "bytes": 5824,
+    "sha256": "8da980804f48a7850a978f481d5731523d5604971b2f21f2e363ae766c005c51"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/proposal/model_proposal.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/proposal/model_proposal.py",
+    "bytes": 8508,
+    "sha256": "d46809da65abd529a80e56c6d6ce7dc56805b441605f8456d2d809c36ea20f3a"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/qlib/proposal/quant_proposal.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/qlib/proposal/quant_proposal.py",
+    "bytes": 8572,
+    "sha256": "b533aca2f3afa398f3b2227fd3e54803fe6f591d06f669bcfc0a1a78eb983927"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/rl/env/docker/base/Dockerfile",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/rl/env/docker/base/Dockerfile",
+    "bytes": 769,
+    "sha256": "c2b3101f72fa961d7d179a6159f6240ad62433c975b15b7d26518d73d85e077a"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/rl/env/docker/evalplus/Dockerfile",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/rl/env/docker/evalplus/Dockerfile",
+    "bytes": 162,
+    "sha256": "b6c4d2221286e85da44c2ebcaae8d17b046d286860592e3beca42d655978bd7c"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/rl/env/docker/gsm8k/Dockerfile",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/rl/env/docker/gsm8k/Dockerfile",
+    "bytes": 212,
+    "sha256": "2a419bf6492e932e38c7ed9bbbcbcbc75e09faedb67f25be30b894dd7129ea6f"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/scenarios/rl/env/docker/miniwob/Dockerfile",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/rl/env/docker/miniwob/Dockerfile",
+    "bytes": 558,
+    "sha256": "a14fa7c6d1c412f06da260c0b764e6f4029e7e145e84c5c7ee1589e61db45c24"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/utils/env.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/utils/env.py",
+    "bytes": 65183,
+    "sha256": "db972b83eaf5d62abb552a50c33704db1f5b026cf9439f6f30a59936bcc87c1f"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/utils/qlib.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/utils/qlib.py",
+    "bytes": 11883,
+    "sha256": "68e61bdbd0aec8caa56c40a8c3059adcabc603b012fce7fa818e6aadce6f7cb7"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/utils/workflow/__init__.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/utils/workflow/__init__.py",
+    "bytes": 173,
+    "sha256": "c9777cb674ad2edc61826791dfba505f18c390d9dcdd76f96817d35c2566bd0b"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/utils/workflow/loop.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/utils/workflow/loop.py",
+    "bytes": 24620,
+    "sha256": "3850f9c32e81413f6e9fb39f239204554dceae9375ecdeffe57f0509dfa6c5a4"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/utils/workflow/misc.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/utils/workflow/misc.py",
+    "bytes": 1819,
+    "sha256": "1f3d90a432cf76445efc1bfab7259c431c7eb20e38c308b653161ead49227cea"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "rdagent/utils/workflow/tracking.py",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/utils/workflow/tracking.py",
+    "bytes": 3574,
+    "sha256": "b3b96dfdb4a2353177504474a0e562b2ce8cd390ebb5f0e80eacde5ca00b2379"
+  },
+  {
+    "repo": "microsoft/RD-Agent",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "path": "requirements.txt",
+    "local_folder": "RD-Agent",
+    "url": "https://raw.githubusercontent.com/microsoft/RD-Agent/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/requirements.txt",
+    "bytes": 1305,
+    "sha256": "4794918cb9063eca9f93bedc9f686d9c6fa66b424831967c257676fb67f9ec33"
+  },
+  {
+    "repo": "microsoft/qlib",
+    "commit": "54355232463878d2eebb91fe0ee5fa7fa1f5976c",
+    "path": "LICENSE",
+    "local_folder": "qlib",
+    "url": "https://raw.githubusercontent.com/microsoft/qlib/54355232463878d2eebb91fe0ee5fa7fa1f5976c/LICENSE",
+    "bytes": 1141,
+    "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+  },
+  {
+    "repo": "microsoft/qlib",
+    "commit": "54355232463878d2eebb91fe0ee5fa7fa1f5976c",
+    "path": "README.md",
+    "local_folder": "qlib",
+    "url": "https://raw.githubusercontent.com/microsoft/qlib/54355232463878d2eebb91fe0ee5fa7fa1f5976c/README.md",
+    "bytes": 44277,
+    "sha256": "e9f7cc8eeb60e3fe3784ec496e350ecb584157c3240cda0651c20acb26fd9037"
+  },
+  {
+    "repo": "microsoft/qlib",
+    "commit": "54355232463878d2eebb91fe0ee5fa7fa1f5976c",
+    "path": "docs/component/workflow.rst",
+    "local_folder": "qlib",
+    "url": "https://raw.githubusercontent.com/microsoft/qlib/54355232463878d2eebb91fe0ee5fa7fa1f5976c/docs/component/workflow.rst",
+    "bytes": 13121,
+    "sha256": "c097a13241ece803171e84220e3152fae7eb587742edb9a2ecdf478111e2f418"
+  },
+  {
+    "repo": "microsoft/qlib",
+    "commit": "54355232463878d2eebb91fe0ee5fa7fa1f5976c",
+    "path": "docs/start/getdata.rst",
+    "local_folder": "qlib",
+    "url": "https://raw.githubusercontent.com/microsoft/qlib/54355232463878d2eebb91fe0ee5fa7fa1f5976c/docs/start/getdata.rst",
+    "bytes": 6449,
+    "sha256": "bb2257fb74446938239517e8b6ee22a132f8b0f15ad0abd22296861d69dcce99"
+  },
+  {
+    "repo": "microsoft/qlib",
+    "commit": "54355232463878d2eebb91fe0ee5fa7fa1f5976c",
+    "path": "docs/start/installation.rst",
+    "local_folder": "qlib",
+    "url": "https://raw.githubusercontent.com/microsoft/qlib/54355232463878d2eebb91fe0ee5fa7fa1f5976c/docs/start/installation.rst",
+    "bytes": 2143,
+    "sha256": "2224c93d598715ce9ba06fd11411d01ce3b136518358c5028d70d950ad74084b"
+  },
+  {
+    "repo": "microsoft/qlib",
+    "commit": "54355232463878d2eebb91fe0ee5fa7fa1f5976c",
+    "path": "examples/benchmarks/LightGBM/README.md",
+    "local_folder": "qlib",
+    "url": "https://raw.githubusercontent.com/microsoft/qlib/54355232463878d2eebb91fe0ee5fa7fa1f5976c/examples/benchmarks/LightGBM/README.md",
+    "bytes": 541,
+    "sha256": "3d625defe10d1854a89605bb14ae6af1db18306ea3c8ab51d5f5cfcddd5654bf"
+  },
+  {
+    "repo": "microsoft/qlib",
+    "commit": "54355232463878d2eebb91fe0ee5fa7fa1f5976c",
+    "path": "examples/benchmarks/LightGBM/workflow_config_lightgbm_Alpha158.yaml",
+    "local_folder": "qlib",
+    "url": "https://raw.githubusercontent.com/microsoft/qlib/54355232463878d2eebb91fe0ee5fa7fa1f5976c/examples/benchmarks/LightGBM/workflow_config_lightgbm_Alpha158.yaml",
+    "bytes": 2080,
+    "sha256": "0cbe1f729f43a2b8cd735759e6244c2e9f8db967555bfe24a7143fce4605d680"
+  },
+  {
+    "repo": "microsoft/qlib",
+    "commit": "54355232463878d2eebb91fe0ee5fa7fa1f5976c",
+    "path": "pyproject.toml",
+    "local_folder": "qlib",
+    "url": "https://raw.githubusercontent.com/microsoft/qlib/54355232463878d2eebb91fe0ee5fa7fa1f5976c/pyproject.toml",
+    "bytes": 3861,
+    "sha256": "c47849f143278fef2c114513ca123c6100f007947cdf051928e734985f35a4e9"
+  },
+  {
+    "repo": "microsoft/qlib",
+    "commit": "54355232463878d2eebb91fe0ee5fa7fa1f5976c",
+    "path": "qlib/__init__.py",
+    "local_folder": "qlib",
+    "url": "https://raw.githubusercontent.com/microsoft/qlib/54355232463878d2eebb91fe0ee5fa7fa1f5976c/qlib/__init__.py",
+    "bytes": 12612,
+    "sha256": "6215b6cff903579e571fd97ba572f30d7883cc570ff5d7689e2d241192cf10cf"
+  },
+  {
+    "repo": "microsoft/qlib",
+    "commit": "54355232463878d2eebb91fe0ee5fa7fa1f5976c",
+    "path": "qlib/tests/data.py",
+    "local_folder": "qlib",
+    "url": "https://raw.githubusercontent.com/microsoft/qlib/54355232463878d2eebb91fe0ee5fa7fa1f5976c/qlib/tests/data.py",
+    "bytes": 8446,
+    "sha256": "53abbe19beebb29da47806a574d31f393cc963e0acdc5c7e41efac092f8f044c"
+  },
+  {
+    "repo": "microsoft/qlib",
+    "commit": "54355232463878d2eebb91fe0ee5fa7fa1f5976c",
+    "path": "qlib/workflow/record_temp.py",
+    "local_folder": "qlib",
+    "url": "https://raw.githubusercontent.com/microsoft/qlib/54355232463878d2eebb91fe0ee5fa7fa1f5976c/qlib/workflow/record_temp.py",
+    "bytes": 28460,
+    "sha256": "80eacd668e6f8475995ff67f115766c4c241a469b03419fa82a4bb41482e13de"
+  },
+  {
+    "repo": "microsoft/qlib",
+    "commit": "54355232463878d2eebb91fe0ee5fa7fa1f5976c",
+    "path": "qlib/workflow/task/manage.py",
+    "local_folder": "qlib",
+    "url": "https://raw.githubusercontent.com/microsoft/qlib/54355232463878d2eebb91fe0ee5fa7fa1f5976c/qlib/workflow/task/manage.py",
+    "bytes": 18482,
+    "sha256": "cb32cc74b13649bbe95eae6f63753ca1070b2d7a0d655be91b44f6f29f803f4d"
+  },
+  {
+    "repo": "microsoft/qlib",
+    "commit": "54355232463878d2eebb91fe0ee5fa7fa1f5976c",
+    "path": "scripts/get_data.py",
+    "local_folder": "qlib",
+    "url": "https://raw.githubusercontent.com/microsoft/qlib/54355232463878d2eebb91fe0ee5fa7fa1f5976c/scripts/get_data.py",
+    "bytes": 175,
+    "sha256": "838209483a9c8b1b5fbcca1d9ba9d702b2255e823e0843758c532be54cdf103b"
+  },
+  {
+    "repo": "microsoft/qlib",
+    "commit": "54355232463878d2eebb91fe0ee5fa7fa1f5976c",
+    "path": "setup.py",
+    "local_folder": "qlib",
+    "url": "https://raw.githubusercontent.com/microsoft/qlib/54355232463878d2eebb91fe0ee5fa7fa1f5976c/setup.py",
+    "bytes": 509,
+    "sha256": "d4c91c0c581513eb23832e0491a3fd78be635bfa94bd690f4d47ed9b5eafc1b2"
+  },
+  {
+    "repo": "microsoft/qlib",
+    "commit": "2fb9380b342556ddb50a4b24e4fe8655d548b2b8",
+    "path": "README.md",
+    "local_folder": "qlib-runtime",
+    "url": "https://raw.githubusercontent.com/microsoft/qlib/2fb9380b342556ddb50a4b24e4fe8655d548b2b8/README.md",
+    "bytes": 43146,
+    "sha256": "42fe8d456cfa15e5518e65a8eedf910f8b6508b329524a02d0fb5efd5f748c4e"
+  },
+  {
+    "repo": "microsoft/qlib",
+    "commit": "2fb9380b342556ddb50a4b24e4fe8655d548b2b8",
+    "path": "setup.py",
+    "local_folder": "qlib-runtime",
+    "url": "https://raw.githubusercontent.com/microsoft/qlib/2fb9380b342556ddb50a4b24e4fe8655d548b2b8/setup.py",
+    "bytes": 510,
+    "sha256": "d4f3ebf5f0da1edc2a16a227de8d189ada960061d52b44ec08af0732c565729a"
+  },
+  {
+    "repo": "microsoft/qlib",
+    "commit": "2fb9380b342556ddb50a4b24e4fe8655d548b2b8",
+    "path": "pyproject.toml",
+    "local_folder": "qlib-runtime",
+    "url": "https://raw.githubusercontent.com/microsoft/qlib/2fb9380b342556ddb50a4b24e4fe8655d548b2b8/pyproject.toml",
+    "bytes": 3563,
+    "sha256": "f2e0696d8a501fdfcb715381323dee47405d9ed97cac8740e847abc1fd3c60d5"
+  },
+  {
+    "repo": "microsoft/qlib",
+    "commit": "2fb9380b342556ddb50a4b24e4fe8655d548b2b8",
+    "path": "qlib/__init__.py",
+    "local_folder": "qlib-runtime",
+    "url": "https://raw.githubusercontent.com/microsoft/qlib/2fb9380b342556ddb50a4b24e4fe8655d548b2b8/qlib/__init__.py",
+    "bytes": 12612,
+    "sha256": "6215b6cff903579e571fd97ba572f30d7883cc570ff5d7689e2d241192cf10cf"
+  },
+  {
+    "repo": "microsoft/qlib",
+    "commit": "2fb9380b342556ddb50a4b24e4fe8655d548b2b8",
+    "path": "qlib/cli/run.py",
+    "local_folder": "qlib-runtime",
+    "url": "https://raw.githubusercontent.com/microsoft/qlib/2fb9380b342556ddb50a4b24e4fe8655d548b2b8/qlib/cli/run.py",
+    "bytes": 4754,
+    "sha256": "101e1c11b518b943b8d7cab1b7bf6d5fb7d62e060581ce76601204a9b5d8a569"
+  },
+  {
+    "repo": "microsoft/qlib",
+    "commit": "2fb9380b342556ddb50a4b24e4fe8655d548b2b8",
+    "path": "qlib/workflow/record_temp.py",
+    "local_folder": "qlib-runtime",
+    "url": "https://raw.githubusercontent.com/microsoft/qlib/2fb9380b342556ddb50a4b24e4fe8655d548b2b8/qlib/workflow/record_temp.py",
+    "bytes": 28019,
+    "sha256": "36d0781a8df3400d4b0d574c36fde5d63d27fb4ebbbc421aff666f4ee9dd1d8b"
+  },
+  {
+    "repo": "microsoft/qlib",
+    "commit": "2fb9380b342556ddb50a4b24e4fe8655d548b2b8",
+    "path": "qlib/model/trainer.py",
+    "local_folder": "qlib-runtime",
+    "url": "https://raw.githubusercontent.com/microsoft/qlib/2fb9380b342556ddb50a4b24e4fe8655d548b2b8/qlib/model/trainer.py",
+    "bytes": 22805,
+    "sha256": "b39e610725d4ec52cbfbab62a55163ab6e599f3c9c07167a2ef59677f2a46146"
+  },
+  {
+    "repo": "microsoft/qlib",
+    "commit": "2fb9380b342556ddb50a4b24e4fe8655d548b2b8",
+    "path": "qlib/contrib/data/loader.py",
+    "local_folder": "qlib-runtime",
+    "url": "https://raw.githubusercontent.com/microsoft/qlib/2fb9380b342556ddb50a4b24e4fe8655d548b2b8/qlib/contrib/data/loader.py",
+    "bytes": 16080,
+    "sha256": "814b7f7ab3d418ae3c87ce352220080b239eba2670eac9e38376b794be4075cb"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "repo": "microsoft/RD-Agent",
+    "tag": "v1.0.0",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4"
+  },
+  {
+    "repo": "microsoft/qlib",
+    "tag": "v0.9.8",
+    "commit": "54355232463878d2eebb91fe0ee5fa7fa1f5976c"
+  }
+]

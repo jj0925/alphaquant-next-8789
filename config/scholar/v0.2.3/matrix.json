@@ -1,0 +1,8 @@
+{
+  "01-objective":{"area":"problem_objective","instruction":"從 Home Credit 公開研究環境，自主釐清一個會改變預測研究目標或問題定義的具體疑問。使用正式工具取得足夠依據，若核心問題是方向選擇，可交付有根據的研究提案。"},
+  "02-data":{"area":"data_representation","instruction":"從 Home Credit 的資料或表示中自主選擇一個值得研究的問題。使用資料與欄位說明查證；若有重算價值，可交付一份適用的 CSV 及適當視覺呈現。"},
+  "03-method":{"area":"methods_modeling","instruction":"針對 Home Credit 探索可改善模型方法或特徵表示的研究方向。自行選擇方法問題、查證前提；若無法在本輪實測，清楚區分初查、正負證據與未執行的方案。"},
+  "04-evaluation":{"area":"evaluation_validation","instruction":"從 Home Credit 自主選擇一個關於評估或驗證的疑問。若最重要的是目前能力無法解答的問題，可交付研究缺口，說明用實際資源核對過什麼。"},
+  "05-discovery":{"area":"discovery_interpretation","instruction":"用 Home Credit 的可用探索資源查證一個自行形成的現象、可能解釋或猜想。只以證據判定是否支持，保留負結果與不確定性；表圖及資料附件按研究所需決定。"},
+  "06-decision":{"area":"decision_application","instruction":"從 Home Credit 自主提出一項實際的研究使用或後續決策問題。查核能幫助決定的資料，說明選擇、適用條件與風險。該交付可完全以論文文字與證據為主。"}
+}

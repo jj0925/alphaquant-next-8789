@@ -1,0 +1,365 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "subject",
+    "question",
+    "area",
+    "kind",
+    "summary",
+    "method",
+    "result",
+    "limits",
+    "next",
+    "tag"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "subject": {
+      "$ref": "#/$defs/paragraph"
+    },
+    "question": {
+      "$ref": "#/$defs/paragraph"
+    },
+    "area": {
+      "enum": [
+        "problem_objective",
+        "data_representation",
+        "methods_modeling",
+        "evaluation_validation",
+        "discovery_interpretation",
+        "decision_application",
+        null
+      ]
+    },
+    "kind": {
+      "enum": [
+        "proposal",
+        "preliminary_investigation",
+        "research_gap"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 450
+    },
+    "method": {
+      "$ref": "#/$defs/paragraph"
+    },
+    "result": {
+      "$ref": "#/$defs/paragraph"
+    },
+    "limits": {
+      "$ref": "#/$defs/paragraph"
+    },
+    "next": {
+      "$ref": "#/$defs/paragraph"
+    },
+    "tag": {
+      "enum": [
+        "探索與發現",
+        "方法與構想",
+        "實驗與比較",
+        "驗證與重現",
+        "解釋與分析",
+        "研究缺口",
+        "知識整合",
+        "資料與工具",
+        "決策與應用"
+      ]
+    },
+    "hypothesis": {
+      "$ref": "#/$defs/paragraph"
+    },
+    "claims": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/claim"
+      }
+    },
+    "dataset": {
+      "$ref": "#/$defs/dataset"
+    },
+    "visuals": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/$defs/view"
+      }
+    },
+    "materials": {
+      "type": "array",
+      "maxItems": 9,
+      "items": {
+        "$ref": "#/$defs/material"
+      }
+    }
+  },
+  "$defs": {
+    "event": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "paragraph": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "kind",
+        "sources"
+      ],
+      "properties": {
+        "text": {
+          "$ref": "#/$defs/paragraph"
+        },
+        "kind": {
+          "enum": [
+            "observation",
+            "inference",
+            "hypothesis"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "event",
+              "role"
+            ],
+            "properties": {
+              "event": {
+                "$ref": "#/$defs/event"
+              },
+              "role": {
+                "enum": [
+                  "supports",
+                  "refutes",
+                  "limits"
+                ]
+              },
+              "cells": {
+                "type": "array",
+                "maxItems": 4,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "row",
+                    "column"
+                  ],
+                  "properties": {
+                    "row": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "column": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "dataset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event",
+        "title",
+        "purpose",
+        "columns"
+      ],
+      "properties": {
+        "event": {
+          "$ref": "#/$defs/event"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "view": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event",
+        "title",
+        "caption",
+        "dimensions",
+        "metrics"
+      ],
+      "properties": {
+        "event": {
+          "$ref": "#/$defs/event"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 360
+        },
+        "dimensions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "metrics": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "chart_metric": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "formula": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        }
+      }
+    },
+    "material": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "event",
+        "title",
+        "purpose"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "code",
+            "model",
+            "dataset",
+            "figure",
+            "experiment",
+            "document",
+            "other"
+          ]
+        },
+        "event": {
+          "$ref": "#/$defs/event"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "embed": {
+          "type": "boolean"
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "view": {
+          "$ref": "#/$defs/view"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 80,
+          "maxLength": 5200
+        },
+        "ledger": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "observation",
+            "decision",
+            "reversal"
+          ],
+          "properties": {
+            "observation": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            },
+            "decision": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            },
+            "reversal": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            }
+          }
+        }
+      }
+    }
+  }
+}

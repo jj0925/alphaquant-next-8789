@@ -1,0 +1,6 @@
+{
+  "repo": "microsoft/qlib",
+  "commit": "2fb9380b342556ddb50a4b24e4fe8655d548b2b8",
+  "date": "2026-02-12T13:07:15Z",
+  "message": "fix(backtest): avoid calendar overflow when end_time is missing (#2127)\n\n* fix(backtest): avoid calendar overflow when end_time is missing\n\n* fix: pkg_source not found error when build docs"
+}

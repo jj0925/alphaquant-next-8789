@@ -1,0 +1,11 @@
+{
+  "purpose": "S v0.2.4 first verification, 8769",
+  "projection": "AlphaQuant-authored annotations and public reference links; no raw third-party files",
+  "versions": [
+    {
+      "solution_id": "home-aloan",
+      "solution_revision": 1
+    }
+  ],
+  "governed_snapshot": "runs/me/snapshots/c343ca622507f54645f4e7984f441f3256524c99d8be925c9244e16736dbb035.json"
+}

@@ -1,0 +1,163 @@
+{
+  "brief": {
+    "description": "當次已發布研究簡報",
+    "args_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {}
+    }
+  },
+  "map": {
+    "description": "探索資源地圖及關聯",
+    "args_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {}
+    }
+  },
+  "gaps": {
+    "description": "字典未對照或歧義項目",
+    "args_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {}
+    }
+  },
+  "table": {
+    "description": "查看單一可見表的欄位與父關聯",
+    "args_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "table"
+      ],
+      "properties": {
+        "table": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "field": {
+    "description": "查單一欄位的官方字典與來源",
+    "args_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "table",
+        "column"
+      ],
+      "properties": {
+        "table": {
+          "type": "string"
+        },
+        "column": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "query": {
+    "description": "限定欄名用 table.column；parent=true 依目錄鍵 INNER JOIN 直接父表。select 不可和 group/metrics 合用。where 以 AND 組合。未分組的投影無排序保證。回應包含粒度、截斷及來源；count 是結果列粒度，必要時用 distinct 核對分母。",
+    "args_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "table"
+      ],
+      "properties": {
+        "table": {
+          "type": "string"
+        },
+        "parent": {
+          "type": "boolean"
+        },
+        "select": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8
+        },
+        "group": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "const": [
+                  "count"
+                ]
+              },
+              {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "distinct",
+                      "sum",
+                      "avg"
+                    ]
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "minItems": 2,
+                "maxItems": 2
+              }
+            ]
+          },
+          "maxItems": 8
+        },
+        "where": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "=",
+                  "!=",
+                  "<",
+                  "<=",
+                  ">",
+                  ">="
+                ]
+              },
+              {
+                "type": [
+                  "string",
+                  "integer",
+                  "number"
+                ]
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "maxItems": 8
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        }
+      }
+    }
+  }
+}

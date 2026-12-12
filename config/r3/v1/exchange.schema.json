@@ -1,0 +1,395 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "decision",
+    "calls",
+    "output"
+  ],
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "tool_request",
+        "final"
+      ]
+    },
+    "decision": {
+      "type": "string"
+    },
+    "calls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tool",
+          "args_json"
+        ],
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "brief",
+              "map",
+              "gaps",
+              "table",
+              "field",
+              "query"
+            ]
+          },
+          "args_json": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "output": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "positioning",
+            "content",
+            "lifecycle"
+          ],
+          "properties": {
+            "positioning": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "primary_area",
+                "secondary_areas",
+                "classification_note",
+                "subject",
+                "question",
+                "motivation"
+              ],
+              "properties": {
+                "primary_area": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "problem_objective",
+                        "data_representation",
+                        "methods_modeling",
+                        "evaluation_validation",
+                        "discovery_interpretation",
+                        "decision_application"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "secondary_areas": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "problem_objective",
+                      "data_representation",
+                      "methods_modeling",
+                      "evaluation_validation",
+                      "discovery_interpretation",
+                      "decision_application"
+                    ]
+                  }
+                },
+                "classification_note": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "subject": {
+                  "type": "string"
+                },
+                "question": {
+                  "type": "string"
+                },
+                "motivation": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "deliverable_type",
+                "direction",
+                "executed",
+                "next_approach",
+                "value",
+                "summary",
+                "limitations",
+                "stop_reason"
+              ],
+              "properties": {
+                "deliverable_type": {
+                  "type": "string",
+                  "enum": [
+                    "proposal",
+                    "preliminary_investigation",
+                    "research_gap"
+                  ]
+                },
+                "direction": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "kind",
+                    "text"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "exploration",
+                        "hypothesis"
+                      ]
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "executed": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "next_approach": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "value": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "limitations": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "stop_reason": {
+                  "type": "string"
+                }
+              }
+            },
+            "lifecycle": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "evidence",
+                "relations"
+              ],
+              "properties": {
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "kind",
+                      "support",
+                      "text",
+                      "refs",
+                      "numeric"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "observation",
+                          "inference",
+                          "hypothesis"
+                        ]
+                      },
+                      "support": {
+                        "type": "string",
+                        "enum": [
+                          "supported",
+                          "not_supported",
+                          "inconclusive",
+                          "unverified"
+                        ]
+                      },
+                      "text": {
+                        "type": "string"
+                      },
+                      "refs": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "event",
+                            "source",
+                            "row",
+                            "column"
+                          ],
+                          "properties": {
+                            "event": {
+                              "type": "integer"
+                            },
+                            "source": {
+                              "type": "string"
+                            },
+                            "row": {
+                              "anyOf": [
+                                {
+                                  "type": "integer"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "column": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "numeric": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "value",
+                              "method",
+                              "digits",
+                              "basis"
+                            ],
+                            "properties": {
+                              "value": {
+                                "type": "number"
+                              },
+                              "method": {
+                                "type": "string",
+                                "enum": [
+                                  "direct",
+                                  "ratio",
+                                  "percent",
+                                  "difference",
+                                  "percentage_point_difference",
+                                  "other"
+                                ]
+                              },
+                              "digits": {
+                                "type": "integer"
+                              },
+                              "basis": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                "relations": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "kind",
+                      "target",
+                      "reason",
+                      "reference"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "type": "string"
+                      },
+                      "target": {
+                        "type": "string"
+                      },
+                      "reason": {
+                        "type": "string"
+                      },
+                      "reference": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "event",
+                          "source",
+                          "row",
+                          "column"
+                        ],
+                        "properties": {
+                          "event": {
+                            "type": "integer"
+                          },
+                          "source": {
+                            "type": "string"
+                          },
+                          "row": {
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "column": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

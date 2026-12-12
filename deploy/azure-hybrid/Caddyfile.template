@@ -1,0 +1,62 @@
+{
+	admin off
+	log default {
+		format filter {
+			wrap json
+			fields {
+				request>headers delete
+			}
+		}
+	}
+}
+
+__HOST__ {
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+	}
+	handle /api/cloud/meta {
+		header Cache-Control "private, no-store"
+		reverse_proxy 127.0.0.1:18770
+	}
+	handle /api/* {
+		header Cache-Control "private, no-store"
+		reverse_proxy 127.0.0.1:18769 {
+			header_up Host __HOST__
+			header_up X-Forwarded-Proto https
+			header_up X-AlphaQuant-Proxy {env.AQ_PROXY_KEY}
+			transport http {
+				dial_timeout 3s
+				response_header_timeout 40m
+			}
+		}
+	}
+	handle {
+		header Cache-Control "no-cache"
+		root * /opt/alphaquant/web
+		file_server
+	}
+	handle_errors {
+		@readFallback {
+			path /api/*
+			method GET HEAD
+		}
+		@offlineLogout {
+			path /api/h/logout
+			method POST
+		}
+		handle @readFallback {
+			rewrite * {http.request.orig_uri}
+			reverse_proxy 127.0.0.1:18770
+		}
+		handle @offlineLogout {
+			reverse_proxy 127.0.0.1:18770
+		}
+		handle /api/* {
+			header Cache-Control "private, no-store"
+			header Content-Type "application/json; charset=utf-8"
+			respond `{"error":"本機研究服務離線，這項操作目前無法完成。"}` 503
+		}
+	}
+}

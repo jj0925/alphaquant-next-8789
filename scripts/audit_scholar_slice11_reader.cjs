@@ -1,0 +1,110 @@
+const assert = require("node:assert/strict");
+const {createHash} = require("node:crypto");
+const fs = require("node:fs");
+const path = require("node:path");
+const {chromium} = require(process.env.AQ_PLAYWRIGHT_MODULE || "playwright");
+const folder = path.resolve(__dirname,"../runs/scholar-slice11");
+const url = fs.readFileSync(path.join(folder,"review-url.txt"),"utf8").trim();
+const sha = buffer=>createHash("sha256").update(buffer).digest("hex");
+
+async function audit() {
+  const browser=await chromium.launch({headless:true,executablePath:process.env.AQ_BROWSER||undefined});
+  try {
+    const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:"reduce"});
+    page.setDefaultTimeout(12000);
+    const errors=[];
+    page.on("pageerror",error=>errors.push(error.message));
+    const initial=page.waitForResponse(r=>r.url().endsWith("/api/revision")&&r.ok());
+    await page.goto(url);
+    const backend=await (await initial).json();
+    await page.getByRole("heading",{name:backend.content.title,exact:true}).waitFor();
+    assert.equal(backend.version,"srp.v0.2.1");
+    assert.equal(backend.publication,"private");
+    assert.equal(backend.review,"pending_review");
+    assert.equal(await page.locator("#paper > section[id^=chapter-]").count(),8);
+    const overview=page.getByText("展開研究定位與方法",{exact:true});
+    await overview.click();
+    assert.ok(await page.locator(".overview-fold dl").isVisible());
+    await overview.click();
+    await page.screenshot({path:path.join(folder,"reader-desktop.png")});
+    const figure=page.locator(".research-visual").first();
+    await figure.scrollIntoViewIfNeeded();
+    assert.equal(await figure.locator("tbody tr").count(),await figure.locator("meter").count());
+    assert.ok(await figure.locator("meter").count()>1);
+    assert.ok(await figure.getByRole("columnheader",{name:"組內紀錄數"}).isVisible());
+    await page.screenshot({path:path.join(folder,"reader-visual.png")});
+    const cite=figure.getByRole("button",{name:"查閱證據"});
+    await cite.click();
+    const panel=page.getByRole("dialog");
+    await panel.getByRole("heading",{name:Object.values(backend.evidence.evidence)[0].name,exact:true}).waitFor();
+    await panel.getByText("技術詳情與原始來源",{exact:true}).click();
+    await panel.getByText("查看原始查詢結果表",{exact:true}).click();
+    assert.ok(await panel.locator("tbody tr").count()>1);
+    await page.screenshot({path:path.join(folder,"reader-evidence.png")});
+    await page.keyboard.press("Escape");
+    assert.ok(await cite.evaluate(e=>document.activeElement===e));
+    const checked=[];
+    for(const artifact of backend.artifacts) {
+      const endpoint="/api/artifact/"+artifact.id;
+      const deny=await page.request.get(new URL(endpoint,url).toString());
+      assert.equal(deny.status(),403);
+      const material=page.locator(".artifact-item").filter({has:page.getByRole("heading",{name:artifact.title,exact:true})});
+      await material.getByRole("button",{name:"查閱產物依據"}).click();
+      await panel.waitFor();
+      await page.keyboard.press("Escape");
+      const loading=page.waitForResponse(r=>r.url().endsWith(endpoint)&&r.ok());
+      await material.getByRole("button",{name:"預覽實際內容"}).click();
+      const payload=await (await loading).body();
+      assert.equal(payload.length,artifact.size);
+      assert.equal(sha(payload),artifact.sha256);
+      await material.getByText("來源與完整性",{exact:true}).click();
+      if(artifact.kind==="figure") {
+        await material.locator(".artifact-preview img").waitFor();
+        await page.waitForFunction(()=>document.querySelector(".artifact-preview img").naturalWidth>0);
+      } else if(artifact.kind==="dataset") {
+        await material.locator(".artifact-preview table").waitFor();
+        assert.ok(await material.locator(".artifact-preview tbody tr").count()>1);
+        await material.getByText("查看封存 CSV 原文",{exact:true}).click();
+        assert.equal(await material.locator(".artifact-preview pre").textContent(),payload.toString());
+        await material.getByText("查看封存 CSV 原文",{exact:true}).click();
+      } else await material.locator(".artifact-preview pre").waitFor();
+      const saved=page.waitForEvent("download");
+      await material.getByRole("link",{name:"下載實際檔案"}).click();
+      assert.equal(sha(fs.readFileSync(await (await saved).path())),artifact.sha256);
+      await page.screenshot({path:path.join(folder,"reader-artifact.png")});
+      checked.push({id:artifact.id,kind:artifact.kind,bytes:payload.length,sha256:artifact.sha256,anonymous:403});
+    }
+    assert.ok(checked.length>=1);
+    await page.getByRole("button",{name:"研究過程"}).click();
+    await page.getByText("提交已封存",{exact:true}).waitFor();
+    await page.getByText("提交受阻，草稿已保留",{exact:true}).first().waitFor();
+    await page.getByText("Prompt 與模型配置",{exact:true}).click();
+    assert.ok(await page.locator(".module").count()>=5);
+    await page.getByText("查看這一輪實際送出的完整輸入",{exact:true}).click();
+    assert.match(await page.locator("#prompt-effective").textContent(),/一次性驗收 Brief/);
+    const first=await page.locator("#prompt-effective").textContent();
+    const last=backend.inspector.rounds.length-1;
+    await page.locator("#prompt-round").selectOption(String(last));
+    const later=await page.locator("#prompt-effective").textContent();
+    assert.notEqual(later, first);
+    assert.equal(sha(later),backend.inspector.rounds[last].sha256);
+    await page.getByText("與 Slice 1 指引比較",{exact:true}).click();
+    assert.ok(await page.locator(".diff-add").count()>0);
+    await page.locator(".inspector").scrollIntoViewIfNeeded();
+    await page.screenshot({path:path.join(folder,"reader-prompt.png")});
+    const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:"reduce"});
+    await mobile.goto(url);
+    await mobile.getByRole("heading",{name:backend.content.title,exact:true}).waitFor();
+    await mobile.screenshot({path:path.join(folder,"reader-mobile.png")});
+    await mobile.getByRole("button",{name:"查閱證據"}).first().click();
+    await mobile.getByRole("dialog").waitFor();
+    assert.ok(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    assert.deepEqual(errors,[]);
+    const result={passed:true,revision:backend.submission,desktop:[1440,1000],mobile:[390,844],arm_chapters:8,
+                  artifact_bytes_verified:checked,recorded_rounds:last+1};
+    fs.writeFileSync(path.join(folder,"browser-verification.json"),JSON.stringify(result,null,2));
+    console.log(JSON.stringify(result));
+  } finally {await browser.close();}
+}
+audit().catch(error=>{console.error(error);process.exitCode=1;});

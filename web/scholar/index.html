@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>研究手記 · AlphaQuant</title>
+<link rel="stylesheet" href="/reader.css?v=s024-2">
+<link rel="stylesheet" href="/library.css?v=h023-accounts">
+<link rel="stylesheet" href="/me.css?v=layout-polish">
+<link rel="stylesheet" href="/m-catalog.css">
+<link rel="stylesheet" href="/m-demo.css">
+<link rel="stylesheet" href="/research-exchange.css?v=e-repair-1">
+<link rel="stylesheet" href="/formal.css?v=layout-polish">
+<link rel="stylesheet" href="/research-progress-v2.css?v=2.1">
+<link rel="stylesheet" href="/research-evolution.css?v=2.3">
+<link rel="stylesheet" href="/showcase.css?v=1">
+<script src="/showcase.js?v=1" defer></script>
+<script src="/human.js?v=atlas" defer></script>
+<script src="/slice11.js?v=h023-login" defer></script>
+<script src="/slice12.js?v=s024-2" defer></script>
+<script src="/library.js?v=h023-accounts" defer></script>
+<script src="/me.js?v=h023-login" defer></script>
+<script src="/m-catalog.js?v=atlas" defer></script>
+<script src="/m-demo.js?v=atlas" defer></script>
+<script src="/research-exchange.js?v=e-repair-1" defer></script>
+<script src="/formal-reader.js?v=atlas" defer></script>
+<script src="/research-progress-v2.js?v=atlas" defer></script>
+<script src="/research-evolution.js?v=atlas" defer></script>
+<script src="/member-settings.js?v=1" defer></script>
+<script src="/formal.js?v=atlas" defer></script>
+<script src="/knowledge.js?v=s024-2" defer></script>
+<script src="/reader.js?v=s024-2" defer></script>
+</head>
+<body>
+<header class="mast">
+  <div class="shell mast-inner">
+    <a href="/" class="brand" aria-label="AlphaQuant 研究手記"><span class="brand-mark" aria-hidden="true">α</span><span>AlphaQuant<span class="brand-label">研究手記</span></span></a>
+    <nav id="me-nav" class="me-nav" aria-label="研究工作區" hidden>
+      <a href="/?view=progress" data-view="progress">科研進展</a>
+      <a href="/?view=research-evolution" data-view="research-evolution">科研演化</a>
+      <a href="/" data-view="scholar">研究總覽</a>
+      <a href="/?view=memory" data-view="memory">研究知識庫</a>
+      <a href="/?view=evolution" data-view="evolution">研究評估</a>
+    </nav>
+    <div id="human-toolbar" class="human-toolbar" hidden>
+      <span id="human-role"></span>
+      <a id="human-workspace" class="human-button formal-account" href="/?view=workspace" hidden>個人科研空間</a>
+      <a id="human-members" class="human-button formal-account member-gear" href="/?view=members" title="研究成員權限" aria-label="研究成員權限" hidden></a>
+      <button id="human-sign-in" class="human-button" type="button">登入</button>
+      <button id="human-sign-up" class="human-button" type="button">註冊</button>
+      <button id="human-reading" class="human-button" type="button" hidden>閱讀授權</button>
+      <button id="human-sign-out" class="human-button" type="button" hidden>登出</button>
+    </div>
+  </div>
+</header>
+<main id="main" class="shell">
+  <p id="cloud-status" class="cloud-status" role="status" hidden></p>
+  <p id="loading" role="status">正在讀取研究版本…</p>
+  <section id="research-library" aria-labelledby="library-title" hidden>
+    <header class="library-intro">
+      <h1 id="library-title">研究總覽</h1>
+      <a id="library-trash" class="library-trash-button" href="/?view=trash" hidden>
+        <span class="library-trash-icon" aria-hidden="true"></span>
+        <span id="library-trash-count" aria-hidden="true"></span>
+      </a>
+    </header>
+    <form id="library-filters" class="library-filters" aria-label="搜尋與篩選研究">
+      <label class="library-search">搜尋研究
+        <input id="library-query" type="search" placeholder="輸入標題、摘要或關鍵字" autocomplete="off">
+      </label>
+      <label>研究領域<select id="library-area"><option value="">全部領域</option></select></label>
+      <label>成果標籤<select id="library-tag"><option value="">全部標籤</option></select></label>
+      <label>科學審查<select id="library-status"><option value="">全部狀態</option></select></label>
+    </form>
+    <div class="library-results-bar">
+      <p id="library-count" role="status" aria-atomic="true"></p>
+      <button id="library-reset" type="button" disabled>清除篩選</button>
+    </div>
+    <div id="library-results" class="library-grid"></div>
+    <p id="library-empty" class="library-empty" hidden>目前沒有符合條件的研究。可更換關鍵字或清除篩選。</p>
+  </section>
+  <a id="library-back" class="library-back" href="/" hidden>← 返回研究總覽</a>
+  <section id="me-page" class="me-page" hidden></section>
+  <div id="publication" hidden>
+    <section class="hero" aria-labelledby="title">
+      <div class="kicker"><span id="tag"></span><span class="dot" aria-hidden="true"></span><span id="edition"></span></div>
+      <h1 id="title"></h1>
+      <p id="question" class="question"></p>
+      <p id="summary" class="summary"></p>
+      <div id="metadata" class="metadata"></div>
+    </section>
+    <nav class="tabs" aria-label="研究視圖">
+      <button type="button" id="read-tab" aria-pressed="true">閱讀論文</button>
+      <button type="button" id="trace-tab" aria-pressed="false">研究過程</button>
+      <button type="button" id="me-case-tab" aria-pressed="false" hidden>審查結果</button>
+    </nav>
+    <section id="knowledge-connection" class="knowledge-connection" aria-labelledby="knowledge-heading" hidden></section>
+    <div id="reading" class="reading">
+      <aside class="outline" aria-label="論文目錄">
+        <div class="outline-inner"><p>論文章節</p><nav id="toc"></nav></div>
+      </aside>
+      <article id="paper" aria-label="ARM 研究論文"></article>
+    </div>
+    <div id="trace" class="trace" hidden></div>
+    <section id="me-case-panel" class="me-page" aria-label="E 審查結果" hidden></section>
+  </div>
+</main>
+<dialog id="human-dialog" aria-labelledby="human-dialog-title">
+  <div class="human-dialog-head">
+    <h2 id="human-dialog-title">登入研究空間</h2>
+    <button id="human-close" class="human-button" type="button">關閉</button>
+  </div>
+  <form id="human-form" class="human-form" method="post">
+    <label for="human-username">帳號</label>
+    <input id="human-username" name="username" maxlength="32" autocomplete="username" required>
+    <div id="human-password-fields" class="human-fields">
+      <label for="human-password">密碼</label>
+      <input id="human-password" name="password" type="password" maxlength="128" autocomplete="current-password" required>
+      <p id="human-password-help" class="human-hint" hidden>帳號使用 3～32 個英文字母、數字、點、底線或連字號。密碼至少 12 個字元。</p>
+    </div>
+    <div id="human-setup-fields" class="human-fields" hidden>
+      <label for="human-code">舊管理者憑證</label>
+      <input id="human-code" name="bootstrap_code" type="password" maxlength="64" autocomplete="off" required disabled>
+      <p class="human-hint">使用原本 <code>human-admin.txt</code> 的內容驗證一次。</p>
+    </div>
+    <div id="human-reading-fields" class="human-fields" hidden>
+      <label for="human-reading-choice">私人研究閱讀</label>
+      <select id="human-reading-choice">
+        <option value="enable">開放閱讀</option>
+        <option value="disable">收回權限</option>
+      </select>
+    </div>
+    <p id="human-status" role="status"></p>
+    <div class="human-actions">
+      <button id="human-submit" class="me-button" type="submit">登入</button>
+      <button id="human-setup-link" class="human-button" type="button" hidden>首次設定管理者</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="evidence" aria-labelledby="evidence-heading">
+  <div class="drawer-head"><p>依據與來源</p><button id="close-evidence" type="button" aria-label="關閉證據">關閉 <span aria-hidden="true">×</span></button></div>
+  <div class="drawer-body" id="drawer"></div>
+</dialog>
+<footer class="shell footer"><span>AlphaQuant Next</span><span id="footer-scope">Scholar · 私人科研檔案</span></footer>
+</body>
+</html>
