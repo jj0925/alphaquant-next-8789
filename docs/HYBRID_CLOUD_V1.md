@@ -1,3 +1,5 @@
+> **版本說明**　請先讀 [Graduation 正式部署](GRADUATION.md)。以下 8789 唯讀展示、舊橋接與審查流程只屬先前版本或離線審查，不能用來啟動或回退現行正式服務。
+
 # AlphaQuant Next Hybrid Cloud V1
 
 ## 執行位置

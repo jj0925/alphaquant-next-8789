@@ -1,0 +1,28 @@
+[Unit]
+Description=AlphaQuant Graduation Edition
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=aqgrad
+Group=aqgrad
+WorkingDirectory=/opt/aq-graduation
+Environment=AQ_E_OUTBOX=/var/lib/aqgrad/e-outbox
+Environment=HOME=/var/lib/aqgrad
+Environment=PATH=/opt/aq-venv/bin:/usr/local/bin:/usr/bin:/bin
+Environment=OPENBLAS_NUM_THREADS=1
+UMask=0077
+ExecStart=/opt/aq-venv/bin/python -B scripts/serve_scholar_formal.py --port 8769 --data /var/lib/aqgrad/data --accounts /var/lib/aqgrad/accounts --mother-root /var/lib/aqgrad/mother --official-receipt /var/lib/aqgrad/official-score.json --demonstration-development /var/lib/aqgrad/development --public-origin https://__HOST__ --proxy-key-file /etc/alphaquant/grad.key --cloud-reading-key-file /etc/alphaquant/grad-reading.key
+Restart=always
+RestartSec=4
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/aqgrad
+NoNewPrivileges=yes
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,56 @@
+{
+ admin off
+ log default {
+  format filter {
+   wrap json
+   fields {
+    request>headers delete
+    request>uri delete
+   }
+  }
+ }
+}
+__HOST__ {
+ header {
+  X-Content-Type-Options nosniff
+  Referrer-Policy no-referrer
+  Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+ }
+ handle /api/cloud/meta {
+  header Cache-Control no-store
+  header Content-Type application/json
+  respond `{"hosting":"azure","last_sync":null}` 200
+ }
+ handle /api/* {
+  header Cache-Control "private, no-store"
+  reverse_proxy 127.0.0.1:8769 {
+   header_up Host __HOST__
+   header_up X-Forwarded-Proto https
+   header_up X-AlphaQuant-Proxy {env.AQ_GRAD_KEY}
+   transport http {
+    dial_timeout 3s
+    response_header_timeout 40m
+   }
+  }
+ }
+ handle {
+  header Cache-Control "no-cache"
+  root * /opt/aq-graduation/web/scholar
+  file_server
+ }
+}
+https://__HOST__:8443 {
+ @scholar path /api/s/*
+ handle @scholar {
+  header Cache-Control no-store
+  reverse_proxy 127.0.0.1:18769 {
+   header_up Host __HOST__:8443
+   header_up X-Forwarded-Proto https
+   header_up X-AlphaQuant-Proxy {env.AQ_DEV_KEY}
+   header_up -Cookie
+  }
+ }
+ handle {
+  respond 404
+ }
+}

@@ -5,7 +5,6 @@ import os
 import platform
 import shutil
 import tempfile
-import msvcrt
 from pathlib import Path
 
 import duckdb
@@ -50,7 +49,12 @@ def prepare(env, folder, archive):
     env.mkdir(parents=True, exist_ok=True)
     with (env/".lock").open("a+b") as lock:
         lock.seek(0)
-        msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        if os.name == 'nt':
+            import msvcrt
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
         marker = env/"environment.json"
         old = marker.read_bytes() if marker.exists() else None
         marker.unlink(missing_ok=True)

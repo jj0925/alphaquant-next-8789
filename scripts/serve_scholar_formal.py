@@ -239,7 +239,7 @@ class FormalReader(ExternalRoutes, ReviewHandler):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--port", type=int, choices=(0,8769), default=8769)
+    cli.add_argument("--port", type=int, choices=(0,8769,8789,18789), default=8769)
     cli.add_argument("--accounts", type=Path, required=True)
     cli.add_argument("--data", type=Path, required=True)
     cli.add_argument("--mother-root", type=Path)
@@ -277,6 +277,9 @@ def main():
     if (not args.operator_setup and not (args.accounts / "h-accounts.sqlite3").is_file()
             or args.data.resolve() == args.accounts.resolve()):
         cli.error("Use the existing account database, separate from the research environment.")
+    global COOKIE
+    if args.port in (8789,18789):
+        COOKIE = 'aq_graduation_dev'
     with FormalHTTPServer(("127.0.0.1",args.port), FormalReader) as server:
         server.local_origin = f"{'https' if args.tls_cert else 'http'}://127.0.0.1:{server.server_port}"
         server.public_origin, server.proxy_key, server.reading_key = public, proxy_key, reading_key
